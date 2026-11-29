@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Правильный CSS.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="http://127.0.0.1:8000"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="правильный-css-oocss-smacss-bem-и-sass">Правильный CSS: OOCSS, SMACSS, BEM и SASS</h1>
+<p><a href="https://medium.com/@stepanovv.ru/%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-css-oocss-smacss-bem-%D0%B8-sass-49351a119283">Статья на medium</a></p>
+<p>Перепечатал тут статью, которая канула в <a href="http://codezona.com/css3-rules-oocss.html">Лету</a>.</p>
+<p><a href="http://web.archive.org/web/20161014070224/http://codezona.com/category/verstka">Верстка</a></p>
+<p>Многие девелоперы, даже имея за плечами не один успешно выполненный коммерческий проект не оставляют поиски наилучшего способа организации стилей в макете. И большинство из них остановились на синтезе OOCSS, SMACSS, BEM и SASS. В этой статье мы не только поговорим о том, что из себя представляет правильный CSS: союз OOCSS, SMACSS, BEM и SASS, но и рассмотрим наиболее эффективную структуру организации файлов в макете.</p>
+<p>Для начала вспомним, что из себя представляет каждая из трех методологий объектно-ориентированного CSS.
+OOCSS + SCSS</p>
+<p>Принцип OOCSS заключается в раздельном существовании объекта и его модификаций. Это нужно для того, чтобы мы могли поместить клон объекта в любое место на сайте без необходимости перебивать существующие стили.</p>
+<p>Клон объекта через новый класс расширяется дополнительными стилями (дизайном). Таким образом, в html документе к одному блоку присваивается сразу несколько классов. Нанизывание классов характерно для многих фреймворков, например Bootstrap.</p>
+<p>Однако множественность классов идет вразрез с принципами SMACSS, который рекомендует избегать повторений. Это один из главных принципов написания «чистого кода».</p>
+<p>На помощь приходит SASS, а именно директивы
+<code>@include</code> и <code>@extend</code>. С их помощью к любому блоку можно присоединять дополнительные стили минуя html.</p>
+<p><a href="http://jsfiddle.net/m8tkdh5y/24/">DEMO</a></p>
+<p>С помощью строки</p>
+<p><code>@extend .button;</code></p>
+<p>мы расширяем классы <code>blue</code> и <code>red</code> стилями из класса <code>button</code>.</p>
+<pre class="hljs"><code><div>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>SASS  @extend<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;wrapper&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;blue&quot;</span>&gt;</span>Linkedin<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;red&quot;</span>&gt;</span>Myspace<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+/*SASS @extend - button записывается в CSS*/
+
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-selector-class">.button</span>
+  <span class="hljs-attribute">border</span>:<span class="hljs-number">2px</span> solid gray;
+  <span class="hljs-attribute">padding</span>:<span class="hljs-number">5px</span> <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border-radius</span>:<span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">color</span>:white;
+  <span class="hljs-attribute">font-weight</span>:bold;
+<span class="hljs-selector-class">.blue</span>
+    <span class="hljs-keyword">@extend</span> .button;
+    <span class="hljs-attribute">background</span>:blue;
+<span class="hljs-selector-class">.red</span>
+    <span class="hljs-keyword">@extend</span> .button;
+    <span class="hljs-attribute">background</span>:red;
+
+</div></code></pre>
+<p>При компиляции SCSS мы получаем такую запись в CSS:</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.button</span>, <span class="hljs-selector-class">.blue</span>, <span class="hljs-selector-class">.red</span>
+  <span class="hljs-attribute">border</span>:<span class="hljs-number">2px</span> solid gray;
+  <span class="hljs-attribute">padding</span>:<span class="hljs-number">5px</span> <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border-radius</span>:<span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">color</span>:white;
+  <span class="hljs-attribute">font-weight</span>:bold;
+<span class="hljs-selector-class">.blue</span>
+    <span class="hljs-attribute">background</span>:blue;
+<span class="hljs-selector-class">.red</span>
+    <span class="hljs-attribute">background</span>:red;
+
+</div></code></pre>
+<p>Это полностью совпадает с принципами OOCSS, которые настоятельно рекомендует соблюдать его создатель Jonathan Snook. НО! Стили для класса button также записываются в CSS. И в данном случае совершенно напрасно, они нам не нужны. Так очень часто бывает в макете, когда базовый дизайн не применяется.</p>
+<p>В таком случае лучше воспользоваться директивой <a href="http://www.sass-lang.com/documentation/file.SASS_REFERENCE.html#placeholder_selectors_">Placeholder Selectors</a> <code>(%)</code>. Placeholder записывается в CSS ТОЛЬКО! когда его вызовут:</p>
+<pre class="hljs"><code><div>
+@extend %button;
+&lt;h2&gt;SASS  %placeholder selector&lt;/h2&gt;
+&lt;div class=&quot;wrapper&quot;&gt;
+&lt;a href=&quot;#&quot; class=&quot;yellow&quot;&gt;Linkedin&lt;/a&gt;
+&lt;a href=&quot;#&quot; class=&quot;pink&quot;&gt;Myspace&lt;/a&gt;
+&lt;/div&gt;
+
+/*SASS %placeholder selector - %button НЕ записывается в css*/
+
+%button
+  border:2px solid gray;
+  padding:5px 15px;
+  border-radius:5px;
+  color:gray;
+  font-weight:bold;
+.yellow
+    @extend %button;
+    background:yellow;
+.pink
+    @extend %button;
+    background:pink;
+
+</div></code></pre>
+<p>Однако в таком случае в скомпилированном CSS одни и те же стили будут повторяться в каждом классе.</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.yellow</span>
+  <span class="hljs-attribute">border</span>:<span class="hljs-number">2px</span> solid gray;
+  <span class="hljs-attribute">padding</span>:<span class="hljs-number">5px</span> <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border-radius</span>:<span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">color</span>:gray;
+  <span class="hljs-attribute">font-weight</span>:bold;
+  <span class="hljs-attribute">background</span>:yellow;
+<span class="hljs-selector-class">.pink</span>
+  <span class="hljs-attribute">border</span>:<span class="hljs-number">2px</span> solid gray;
+  <span class="hljs-attribute">padding</span>:<span class="hljs-number">5px</span> <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border-radius</span>:<span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">color</span>:gray;
+  <span class="hljs-attribute">font-weight</span>:bold;
+  <span class="hljs-attribute">background</span>:pink;
+
+</div></code></pre>
+<p>То же самое произойдет и в случае использования директивы <code>@mixin</code>. Однако при использовании <code>mixin</code> мы получаем определенное преимущество.</p>
+<p>Переменные, определенные в <code>mixin</code>, можно изменить один раз и они изменятся во всем макете сразу. Это экономит массу времени и сил. Кроме того, используя миксин, можно в блоке менять значения переменных, если того требует дизайн (смотрите демо).</p>
+<pre class="hljs"><code><div>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>SASS  @mixin<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;wrapper&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;gray&quot;</span>&gt;</span>Linkedin<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;green&quot;</span>&gt;</span>Myspace<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+/*SASS @mixin. Не записывается в CSS.
+Предназначен для использования переменных
+типа $padding-vertical:15px;*/
+</div></code></pre>
+<pre class="hljs"><code><div>
+<span class="hljs-keyword">@mixin</span> button <span class="hljs-variable">$padding-vertical</span>, <span class="hljs-variable">$padding-horizontal</span>, <span class="hljs-variable">$border-radius</span>
+  <span class="hljs-attribute">border</span>:<span class="hljs-number">2px</span> solid gray;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-variable">$padding-vertical</span> <span class="hljs-variable">$padding-horizontal</span>;
+  <span class="hljs-attribute">border-radius</span>:<span class="hljs-variable">$border-radius</span>;
+  <span class="hljs-attribute">color</span>:white;
+  <span class="hljs-attribute">font-weight</span>:bold;
+<span class="hljs-selector-class">.gray</span>
+    <span class="hljs-keyword">@include</span> button5px, <span class="hljs-number">15px</span>, <span class="hljs-number">5px</span>;
+    <span class="hljs-attribute">background</span>:gray;
+<span class="hljs-selector-class">.green</span>
+    <span class="hljs-keyword">@include</span> button5px, <span class="hljs-number">15px</span>, <span class="hljs-number">5px</span>;
+    <span class="hljs-attribute">background</span>:green;
+
+</div></code></pre>
+<p>SASS позволяет избежать лишних классов в макете благодаря вложенности. Однако иногда вложенность играет с нами злую шутку и к блоку применяется большое наследование, типа</p>
+<p><code>#header .main-line .state.state-on</code></p>
+<p>И здесь пришло время обратиться к методологии BEM, разработанной компанией Yandex. Она определяет принцип создания имен классов для элементов различного уровня и их состояний.</p>
+<p>В статье мы будем рассматривать не оригинальный BEM, а версию <a href="http://csswizardry.com/2013/01/mindbemding-getting-your-head-round-bem-syntax/">Nicolas Gallagher</a>, которой все предпочитают пользоваться, потому, что она намного прозрачнее.</p>
+<p>Вкратце, что она из себя представляет правильный CSS на BEM.</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.block</span>
+<span class="hljs-selector-class">.block__element</span>
+<span class="hljs-selector-class">.block--modifier</span>
+
+<span class="hljs-selector-class">.block</span> — стиль для родительского блока
+<span class="hljs-selector-class">.block__element</span> — стиль для вложенного дочернего блока.
+<span class="hljs-selector-class">.block--modifier</span> — стиль состояния блока.
+
+</div></code></pre>
+<p>Возможны различные версии.</p>
+<p>У дочернего блока может быть стиль состояния:</p>
+<p><code>person__hand--left</code></p>
+<p>У стиля состояния может быть дочерний блок:</p>
+<p><code>person--female__hand</code></p>
+<p>По отзывам девелоперов, ее протестировавших, методология BEM несколько <a href="http://habrahabr.ru/post/171437/">уродлива в написании</a> и запутанна в сфере применения.</p>
+<p>Например, создатель <a href="https://csswizardry.com">csswizardry.com</a> Harry Roberts приводит пример:</p>
+<pre class="hljs"><code><div>
+&lt;div class=&quot;content&quot;&gt;
+    &lt;h1 class=&quot;content__headline&quot;&gt;Lorem ipsum dolor...&lt;/h1&gt;
+&lt;/div&gt;
+
+</div></code></pre>
+<p>Нижнее подчеркивание говорит о принадлежности <code>h1</code> к дочернему элементу. Однако Harry подчеркивает, что не уверен, всегда ли класс для <code>h1</code> в данном случае следует писать таким образом.</p>
+<p>Но тем не менее он несколько раз повторяет на страницах своей статьи мысль: неважно, насколько красио выглядит технология, главное, что она работает!</p>
+<p>Как бы то ни было, BEM прекрасно решает проблему с наследованием в SASS. И хотя бы одним этим он может быть нам полезен, чтобы написать правильный CSS.</p>
+<p>В SASS мы пишем:</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.div</span>
+    <span class="hljs-attribute">color</span>: red;
+
+    <span class="hljs-selector-class">.colored</span>
+        <span class="hljs-attribute">color</span>: black;
+
+</div></code></pre>
+<p>В скомпилированном CSS получается:</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.div</span> {
+      <span class="hljs-attribute">color</span>: red;
+    }
+<span class="hljs-selector-class">.div</span> <span class="hljs-selector-class">.colored</span> {
+    <span class="hljs-attribute">color</span>: black;
+    }
+
+</div></code></pre>
+<p>Наследование очевидно.</p>
+<p>Sass 3.3+ BEM делает возможным следующую комбинацию:</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.div</span>
+    <span class="hljs-attribute">color</span>: red;
+
+    &amp;__colored
+        <span class="hljs-attribute">color</span>: black;
+
+</div></code></pre>
+<p>В скомпилированном CSS получается:</p>
+<pre class="hljs"><code><div>
+<span class="hljs-selector-class">.div</span> {
+        <span class="hljs-attribute">color</span>: red;
+    }
+<span class="hljs-selector-class">.div__colored</span> {
+        <span class="hljs-attribute">color</span>: black;
+    }
+
+</div></code></pre>
+<p>Наследованию конец, генерируется только один класс!</p>
+<h2 id="организация-файловой-структуры">Организация файловой структуры</h2>
+<p>А теперь поговорим об организации файловой структуры макета на SASS. Изучая опыт ведущих зарубежных девелоперов и их макеты, а также используя собственные скромные познания, мною был сделан следующий вывод об оптимальной структуре макета:</p>
+<p><code>main.scss</code></p>
+<p>Чаще всего это style.css, но здесь во мне говорит привычка делать макеты на <a href="http://html5boilerplate.com/">html5 boilerplate</a>. Основной файл макета, куда импортируются все остальные его части (см. ниже)</p>
+<p><code>_base.scss</code></p>
+<p>Включает в себя <code>normalize.css</code> и стили для базовых элементов сайта: <code>html</code>, <code>body</code>, <code>a</code>, <code>ul</code>, <code>li</code> и так далее.</p>
+<p><code>_gride.scss</code></p>
+<p>Если вы пользуетесь собственной сеткой или переопределяете готовые фреймворки. Соответственно сюда импортированы папки <code>_mixins</code>, <code>_variables.scss</code> и пр.</p>
+<p><code>_layout.scss</code></p>
+<p>Стили для объектов.</p>
+<p><code>_modules.scss</code></p>
+<p>Все модули с комментариями. Модули отделены от объектов, как и рекомендует SMACSS. Некоторые девелоперы рекомендуют собрать все модули в один файл и сделать навигацию по комментариям.</p>
+<p>Мне же больше близок подход SMACSS, где предлагается рассортировать все по папкам. Я предпочитаю сохранить каждый модуль в отдельном файле и затем импортировать в <code>_modules.scss</code>. Так удобнее редактировать. Также считают и создатели SCSS Bootstrap.</p>
+<p><code>_other.scss</code></p>
+<p>Все, что не вошло в обозначенные выше папки.</p>
+<p><code>_shame.scss</code></p>
+<p>Фиксы</p>
+<p>Надеюсь, что данная статья поможет вам написать правильный CSS и организовать файловую структуру макета самым эффективным для вас образом. Удачных и прибыльных сайтов!</p>
+
+</body>
+</html>

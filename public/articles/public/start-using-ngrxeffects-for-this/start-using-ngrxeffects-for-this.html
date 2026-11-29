@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>start-using-ngrxeffects-for-this.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="http://127.0.0.1:8000"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="начните-использовать-ngrxeffects-для-этого">Начните использовать ngrx/effects для этого</h1>
+<p><img src="./clement-gerbaud-543083-unsplash-1.jpg" alt=""></p>
+<p><a href="https://medium.com/r/?url=https%3A%2F%2Fblog.angularindepth.com%2Fstart-using-ngrx-effects-for-this-e0b2bd9da165">Оригинал статьи</a> <a href="https://medium.com/@stepanovv.ru/%D0%BD%D0%B0%D1%87%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-ngrx-effects-%D0%B4%D0%BB%D1%8F-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-978994cb4d7c">Статья на medium</a> <a href="https://medium.com/r/?url=https%3A%2F%2Fngrx.io%2Fdocs">Документация ngrx</a> <a href="https://medium.com/r/?url=https%3A%2F%2Fstackblitz.com%2Fedit%2Frxjs-aj4vwd">Справочник RxJS</a></p>
+<p>Скорее всего, вы используете библиотеку эффектов (ngrx/Effects) только для коммуникации с внешним источником, вызывая побочный эффект (ngrx/Effect) с помощью действия (ngrx/Action). Но знаете ли вы, что библиотеку эффектов можно использовать для чего-то ещё?</p>
+<h2 id="ngrxeffects">ngrx/Effects</h2>
+<p>Библиотека эффектов предоставляет способ изолировать побочные эффекты в своей собственной модели, вне хранилища (ngrx/Store) и компонентов Angular. Она предоставляет нам наблюдаемые действия (Observable/actions), проще говоря - поток(stream) всех отправленных (dispatched) действий. Для каждого отправленного действия она вызывает редуктор (ngrx/Reducer), и создаёт новое значение. Она также предоставляет RxJS оператор <code>ofType</code>, который используется для фильтрации действий по их типу.</p>
+<p>Типичный эффект использует наблюдаемые действия в качестве источника и использует оператор <code>ofType</code> для выполнения своего побочного эффекта только при отправке соответствующего действия. Например, мы хотим получить список клиентов из внешнего ресурса.</p>
+<p>Для этого нам нужно создать эффект <code>getCustomers</code>. Этот эффект прослушивает каждое отправляемое действие, и когда он получает действие с типом <code>[Страница клиентов] Get</code>, то он отправляет HTTP-запрос. В зависимости от ответа эффект будет отправлять действие GetCustomersSuccess, если запрос был успешным, или действие <code>GetCustomersFailed</code>, если запрос вернул ошибку. Чтобы найти клиентов, мы должны отправить действие <code>GetCustomers</code>.</p>
+<p>Внутри нашего компонента, где мы хотим показать список всех клиентов, мы должны использовать селектор, чтобы выбрать всех клиентов из состояния хранилища.</p>
+<pre class="hljs"><code><div>    <span class="hljs-comment">// для объявления эффекта мы используем декоратор @Effect</span>
+    <span class="hljs-meta">@Effect</span>()
+    getCustomers = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+    <span class="hljs-comment">// отфильтруем все действия &#x27;[Customers Page] Get&#x27;</span>
+    <span class="hljs-title function_">ofType</span>(<span class="hljs-title class_">CustomerActionTypes</span>.<span class="hljs-property">Get</span>),
+    <span class="hljs-comment">// стартуем новый асинхронный поток на каждое значение</span>
+    <span class="hljs-title function_">switchMap</span>(<span class="hljs-function">() =&gt;</span>
+        <span class="hljs-comment">// вызов внешнего сервиса</span>
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">service</span>.<span class="hljs-title function_">get</span>().<span class="hljs-title function_">pipe</span>(
+        <span class="hljs-comment">// возвращаем GetCustomersSuccess в случае успеха</span>
+        <span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">customers</span> =&gt;</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">GetCustomersSuccess</span>(customers)),
+        <span class="hljs-comment">// возвращаем GetCustomersFailed в случае ошибки</span>
+        <span class="hljs-title function_">catchError</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> <span class="hljs-title function_">of</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">GetCustomersFailed</span>(error))),
+        ),
+    ),
+    );
+</div></code></pre>
+<h2 id="1-внешние-ресурсы">1. Внешние ресурсы</h2>
+<p>Наблюдаемые действия являются наиболее известным, и наиболее часто используемым источником ваших эффектов. Однако, мы можем использовать любой наблюдаемый объект(Observable) в качестве источника.</p>
+<h3 id="используем-наблюдаемые-объекты-rxjs">Используем наблюдаемые объекты RxJS</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+ping = <span class="hljs-title function_">interval</span>(<span class="hljs-number">1000</span>).<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">mapTo</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Ping</span>()));
+</div></code></pre>
+<h3 id="используем-javascript-api-и-rxjs">Используем JavaScript API и RxJS</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+online = <span class="hljs-title function_">merge</span>(
+  <span class="hljs-title function_">of</span>(navigator.<span class="hljs-property">onLine</span>),
+  <span class="hljs-title function_">fromEvent</span>(<span class="hljs-variable language_">window</span>, <span class="hljs-string">&#x27;online&#x27;</span>).<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">mapTo</span>(<span class="hljs-literal">true</span>)),
+  <span class="hljs-title function_">fromEvent</span>(<span class="hljs-variable language_">window</span>, <span class="hljs-string">&#x27;offline&#x27;</span>).<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">mapTo</span>(<span class="hljs-literal">false</span>)),
+).<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">online</span> =&gt;</span> online ? <span class="hljs-keyword">new</span> <span class="hljs-title class_">IsOnline</span>() : <span class="hljs-keyword">new</span> <span class="hljs-title class_">IsOffline</span>()));
+</div></code></pre>
+<h3 id="используем-angular-material-cdk">Используем Angular Material CDK</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+breakpoint = <span class="hljs-variable language_">this</span>.<span class="hljs-property">breakpointObserver</span>
+  .<span class="hljs-title function_">observe</span>([<span class="hljs-title class_">Breakpoints</span>.<span class="hljs-property">HandsetLandscape</span>])
+  .<span class="hljs-title function_">pipe</span>(
+    <span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> result.<span class="hljs-property">matches</span>
+      ? <span class="hljs-keyword">new</span> <span class="hljs-title class_">ChangedToLandscape</span>()
+      : <span class="hljs-keyword">new</span> <span class="hljs-title class_">ChangedToPortrait</span>())
+  );
+</div></code></pre>
+<h2 id="2-перехват-действий-диалоговых-окон-angular-material">2. Перехват действий диалоговых окон Angular Material</h2>
+<p>Вместо обработки действий диалога внутри компонента можно использовать эффект. Эффект определяет, когда открывать и закрывать диалог, и отправляет действие с результатом диалога.</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+openDialog = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-comment">// отфильтровываем действие открытия окна</span>
+  <span class="hljs-title function_">ofType</span>(<span class="hljs-title class_">LoginActionTypes</span>.<span class="hljs-property">OpenLoginDialog</span>),
+  <span class="hljs-comment">// пропускаем входящие значения пока не завершили обработку текущего значения</span>
+  <span class="hljs-title function_">exhaustMap</span>(<span class="hljs-function"><span class="hljs-params">_</span> =&gt;</span> {
+    <span class="hljs-comment">// открываем окно</span>
+    <span class="hljs-keyword">let</span> dialogRef = <span class="hljs-variable language_">this</span>.<span class="hljs-property">dialog</span>.<span class="hljs-title function_">open</span>(<span class="hljs-title class_">LoginDialog</span>);
+    <span class="hljs-comment">// возвращаем обработчик закрытия окна в поток</span>
+    <span class="hljs-keyword">return</span> dialogRef.<span class="hljs-title function_">afterClosed</span>();
+  }),
+  <span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">result</span>: <span class="hljs-built_in">any</span></span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (result === <span class="hljs-literal">undefined</span>) {
+      <span class="hljs-comment">// обрабатываем пустое значение</span>
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">CloseDialog</span>();
+    }
+    <span class="hljs-comment">// обрабатываем возврат окна диалога</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LoginDialogSuccess</span>(result);
+  }),
+);
+</div></code></pre>
+<h2 id="3-показываем-уведомления">3. Показываем уведомления</h2>
+<p>Обработка уведомлений внутри эффекта делает остальную часть вашего приложения чистой и более понятной. Рассмотрим пример окна напоминалки на базе <a href="https://medium.com/r/?url=https%3A%2F%2Fmaterial.angular.io%2Fcomponents%2Fsnack-bar%2Foverview">Snackbar</a> Angular Material.</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// отключаем дальнейшую отправку действий, чтобы не попасть в бесконечный цикл</span>
+<span class="hljs-meta">@Effect</span>({ <span class="hljs-attr">dispatch</span>: <span class="hljs-literal">false</span> })
+reminder = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-comment">// отфильтровываем действия напоминалки</span>
+  ofType&lt;<span class="hljs-title class_">Reminder</span>&gt;(<span class="hljs-title class_">ActionTypes</span>.<span class="hljs-property">Reminder</span>),
+  <span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ payload }</span>) =&gt;</span> {
+    <span class="hljs-comment">// открываем уведомление</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">snackBar</span>.<span class="hljs-title function_">openFromComponent</span>(<span class="hljs-title class_">ReminderComponent</span>, {
+      <span class="hljs-attr">data</span>: payload,
+    });
+  })
+)
+</div></code></pre>
+<p>Или окна ошибки</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// отключаем дальнейшую отправку действий, чтобы не попасть в бесконечный цикл</span>
+<span class="hljs-meta">@Effect</span>({ <span class="hljs-attr">dispatch</span>: <span class="hljs-literal">false</span> })
+error = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+ <span class="hljs-comment">// отфильтровываем действия ошибок</span>
+ ofType&lt;<span class="hljs-title class_">ServerError</span>&gt;(<span class="hljs-title class_">ActionTypes</span>.<span class="hljs-property">ServerError</span>),
+ <span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">{ payload }</span>) =&gt;</span> {
+   <span class="hljs-comment">// открываем уведомление</span>
+   <span class="hljs-variable language_">this</span>.<span class="hljs-property">snackBar</span>.<span class="hljs-title function_">open</span>(payload.<span class="hljs-property">message</span>, <span class="hljs-string">&#x27;Close&#x27;</span>);
+ })
+)
+</div></code></pre>
+<h2 id="4-используем-селектор-внутри-эффектов">4. Используем селектор внутри эффектов</h2>
+<p>Иногда вам нужно получить доступ к состоянию хранилища(ngrx\Store) внутри эффекта. Для этого мы можем использовать оператор RxJS withLatestFrom в сочетании с селектором для получения фрагмента(slice) состояния хранилища.</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+shipOrder = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-comment">// Отфильтровываем действия отгрузки</span>
+  ofType&lt;<span class="hljs-title class_">ShipOrder</span>&gt;(<span class="hljs-title class_">ActionTypes</span>.<span class="hljs-property">ShipOrder</span>),
+  <span class="hljs-comment">// берём данные из действия</span>
+  <span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">action</span> =&gt;</span> action.<span class="hljs-property">payload</span>),
+  <span class="hljs-comment">// при поступлении значения payload берём текущее значение имени пользователя из хранилища</span>
+  <span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">select</span>(getUserName))),
+  <span class="hljs-comment">// withLatestFrom возвращает как значение из основного потока payload, так и значение select(getUserName)</span>
+  <span class="hljs-title function_">map</span>([payload, username] =&gt; {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(payload, username);
+  })
+)
+</div></code></pre>
+<p>Чтобы сделать следующий шаг, мы можем использовать данные, полученные селектором, чтобы проверить, существует ли уже сущность в хранилище. Это дает нам возможность блокировать ненужные запросы GET, если объект уже сохранен в хранилище.</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+getOrder = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-comment">// отфильтровываем действия заказа</span>
+  ofType&lt;<span class="hljs-title class_">GetOrder</span>&gt;(<span class="hljs-title class_">ActionTypes</span>.<span class="hljs-property">GetOrder</span>),
+  <span class="hljs-comment">// берём данные из действия</span>
+  <span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">action</span> =&gt;</span> action.<span class="hljs-property">payload</span>),
+  <span class="hljs-comment">// при поступлении значения payload берём текущее значение имени заказа из хранилища</span>
+  <span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">pipe</span>(<span class="hljs-title function_">select</span>(getOrders))),
+  <span class="hljs-comment">// отфильтровываем непустые заказы orders.xxxxx</span>
+  <span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">[{payload}, orders]</span>) =&gt;</span> !!orders[payload.<span class="hljs-property">orderId</span>]),
+  <span class="hljs-comment">// обрабатываем каждое полученное в потоке действие</span>
+  <span class="hljs-title function_">mergeMap</span>([{payload}] =&gt; {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(payload);
+  })
+)
+</div></code></pre>
+<h2 id="5-навигация-на-основе-действий">5. Навигация на основе действий</h2>
+<p>Внедряя(inject) маршрут(Angular router) в эффекты, можно перенаправить пользователя на основе определенных действий. В приведенном ниже примере мы отправляем пользователя на домашнюю страницу, когда он или она выходит из системы.
+Обратите внимание, что мы передаем @Effect({dispatch:false}), потому что мы не отправляем никакого события. Если бы мы этого не сделали, мы бы застряли в бесконечном цикле, потому что эффект повторяет одно и то же действие снова и снова.</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// отключаем дальнейшую отправку действий, чтобы не попасть в бесконечный цикл</span>
+<span class="hljs-meta">@Effect</span>({ <span class="hljs-attr">dispatch</span>: <span class="hljs-literal">false</span> })
+logOut = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-comment">// отфильтровываем действия выхода</span>
+  <span class="hljs-title function_">ofType</span>(<span class="hljs-title class_">ActionTypes</span>.<span class="hljs-property">LogOut</span>),
+  <span class="hljs-comment">// меняем маршрут пользователя на главную страницу</span>
+  <span class="hljs-title function_">tap</span>([payload, username] =&gt; {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">router</span>.<span class="hljs-title function_">navigate</span>([<span class="hljs-string">&#x27;/&#x27;</span>]);
+  })
+)
+</div></code></pre>
+<h2 id="6-аналитика--мониторинг">6. Аналитика / мониторинг</h2>
+<p>Поскольку каждое отправленное действие генерирует новое значение для источника действий, мы можем использовать этот источник для получения статистики приложения. Мы можем регистрировать все действия или некоторые, фильтруя их с помощью оператора ofType. В приведенном ниже примере мы регистрируем каждое действие в appInsights.</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>({ <span class="hljs-attr">dispatch</span>: <span class="hljs-literal">false</span> })
+trackEvents = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-title function_">tap</span>(<span class="hljs-function">(<span class="hljs-params">{ <span class="hljs-keyword">type</span>, payload }</span>) =&gt;</span> {
+    appInsights.<span class="hljs-title function_">trackEvent</span>(<span class="hljs-keyword">type</span>, payload);
+  })
+)
+</div></code></pre>
+<h2 id="заключение">Заключение</h2>
+<p>Используя эти способы, мы можем переместить часть кода из наших компонентов или ngrx/Store, в модель ngrx/Effects. Это сделает компоненты более чистыми, и поможет хранить побочные эффекты нашего приложения отдельно. В результате получается код, который легче понимать и тестировать.
+Теперь, когда вы знаете, в каких случаях эффекты можно использовать, стоит посмотреть когда этого делать не стоит.</p>
+<p>Часть 2. Прекратите использовать ngrx/effects для этого</p>
+<p>Примечание переводчика: примеры кода дополнены комментариями, исправлены незначительные ошибки, текст незначительно сокращён для более литературно красивого перевода.</p>
+
+</body>
+</html>

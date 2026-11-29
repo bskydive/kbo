@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>handle-api-call-state-nicely.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="http://127.0.0.1:8000"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="обрабатываем-вызовы-api-изящным-образом">Обрабатываем вызовы api изящным образом</h1>
+<p><img src="./Фото Sven Fischer.jpg" alt=""></p>
+<p><a href="https://blog.angularindepth.com/handle-api-call-state-nicely-445ab37cc9f8">Оригинал</a></p>
+<p>В этой статье я расскажу о способе обработки состояний для вызовов API и сокращения стандартного шаблона путем сбора общей логики в абстракцию. Этот способ мощный, чистый, и менее подвержен ошибкам. В этой статье предполагается, что мы используем <a href="https://ngrx.io/">NgRx</a> для управления состоянием.</p>
+<p>Бьюсь об заклад, что наличие API вызовов являются одним из самых распространенных требований для веб-разработки. Многие приложения имеют массу API вызовов. С точки зрения пользовательского опыта всегда полезно указывать состояние вызова API, например, показывать крутилку или сообщение об ошибке. Я видел много способов моделирования состояния вызова API и нашел одну главную проблему: <strong>тяжелый шаблон</strong>, который обычно вызывает дальнейшие проблемы.</p>
+<h2 id="тяжелый-шаблон">Тяжелый шаблон</h2>
+<p>Предположим следующие бизнес требования:</p>
+<ol>
+<li>Отправить запрос API, чтобы получить список сегодняшних новостей.</li>
+<li>Показать крутилку во время загрузки</li>
+<li>Показать загруженный список новостей при успешной загрузке.</li>
+</ol>
+<p>Многие разработчики проектируют модель состояния с двумя действиями (скажем, <code>LoadNews</code> и <code>LoadNewsSuccess</code>, и двумя обработчиками редуктора для изменения состояния <code>loading</code> и <code>entities</code>).</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">News</span> {
+    <span class="hljs-attr">loading</span>: <span class="hljs-built_in">boolean</span>;
+    <span class="hljs-attr">entities</span>: <span class="hljs-built_in">string</span>[];
+}
+</div></code></pre>
+<p>Пока что мы не видим здесь никаких проблем. Это крепкий «стандарт».</p>
+<p>Допустим, у нас есть 20 (или даже больше) запросов API в этом приложении. Теперь появляются проблемы:</p>
+<ol>
+<li>
+<p><strong>Много шаблонов.</strong> Нам нужно обработать состояние API <code>loading</code> 20 раз, сделать 40 действий и 40 обработчиков в редукторах. Это много кода с повторяющейся логикой.</p>
+</li>
+<li>
+<p><strong>Несогласованное именование.</strong> Допустим, 20 вызовов API реализованы 4 разработчиками. Они могут иметь разные соглашения об именах. Например, загрузка может называться <code>isLoading</code>, <code>waiting</code>, <code>isWaiting</code>, <code>started</code> и т. д.</p>
+</li>
+</ol>
+<p>На самом деле, приведенная выше модель состояния API имеет только одно состояние <code>loading</code>. Однако предполагается, что полный набор будет иметь больше состояний API (о которых пойдет речь в следующем разделе), что сделает предыдущие 2 пункта еще хуже.</p>
+<p>Давайте решим эту проблему изящно.</p>
+<h2 id="что-такое-полный-набор-состояний">Что такое полный набор состояний?</h2>
+<p>Полный цикл вызовов API может иметь следующие состояния:</p>
+<ol>
+<li>Вызов API не запущен</li>
+<li>Вызов API начался, но ответа пока нет</li>
+<li>API-вызов получил успешный ответ</li>
+<li>Вызов API получил ответ об ошибке</li>
+</ol>
+<p>Таким образом, мы можем спроектировать общую модель загрузки следующим образом (назовем ее <code>Loadable</code>):</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">Loadable</span> {
+    <span class="hljs-attr">loading</span>: <span class="hljs-built_in">boolean</span>;
+    <span class="hljs-attr">success</span>: <span class="hljs-built_in">boolean</span>;
+    <span class="hljs-attr">error</span>: <span class="hljs-built_in">any</span>;
+}
+</div></code></pre>
+<p>4 состояния легко сопоставить со значениями 3 полей.</p>
+<p>Я бы также создал 4 простых вспомогательных функции для обновления загружаемого состояния. Обратите внимание, что они являются чистыми функциями и возвращают новые объекты <code>loadable</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">createDefaultLoadable</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-attr">loading</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">success</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">error</span>: <span class="hljs-literal">null</span>,
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onLoadableLoad</span>(<span class="hljs-params">loadable</span>) {
+  <span class="hljs-keyword">return</span> {
+    ...loadable,
+    <span class="hljs-attr">loading</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">success</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">error</span>: <span class="hljs-literal">null</span>,
+  };
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onLoadableSuccess</span>(<span class="hljs-params">loadable</span>) {
+  <span class="hljs-keyword">return</span> {
+    ...loadable,
+    <span class="hljs-attr">loading</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">success</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">error</span>: <span class="hljs-literal">null</span>,
+  };
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">onLoadableError</span>(<span class="hljs-params">loadable, error</span>) {
+  <span class="hljs-keyword">return</span> {
+    ...loadable,
+    <span class="hljs-attr">loading</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">success</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">error</span>: error,
+  };
+}
+</div></code></pre>
+<h2 id="применим-loadable-к-нашему-примеру-загрузки-списка-новостей">Применим <code>loadable</code> к нашему примеру загрузки списка новостей</h2>
+<h3 id="модель">Модель</h3>
+<p>Помимо 3 полей <code>loadable</code>, нам нужно еще одно состояние для хранения списка новостей, которые мы получили от API. Итак, мы можем предположить следующую модель:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">News</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">Loadable</span> {
+    <span class="hljs-attr">news</span>: <span class="hljs-built_in">string</span>[];
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">createDefaultNews</span>(<span class="hljs-params"></span>): <span class="hljs-title class_">News</span> {
+  <span class="hljs-keyword">return</span> {
+    ...<span class="hljs-title function_">createDefaultLoadable</span>(),
+    <span class="hljs-attr">entities</span>: []
+  };
+}
+</div></code></pre>
+<h3 id="действия-actions">Действия (actions)</h3>
+<p>Действия остаются такими же, как в соглашениях ngrx.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">enum</span> <span class="hljs-title class_">NewsActionsTypes</span> {
+  <span class="hljs-title class_">Load</span> = <span class="hljs-string">&#x27;[NEWS PAGE] LOAD NEWS&#x27;</span>,
+  <span class="hljs-title class_">LoadSuccess</span> = <span class="hljs-string">&#x27;[NEWS PAGE] LOAD NEWS SUCCESS&#x27;</span>,
+  <span class="hljs-title class_">LoadError</span> = <span class="hljs-string">&#x27;[NEWS PAGE] LOAD NEWS ERROR&#x27;</span>,
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">LoadNews</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Action</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">type</span> = <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">Load</span>;
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">LoadNewsSuccess</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Action</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">type</span> = <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadSuccess</span>;
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"><span class="hljs-keyword">public</span> <span class="hljs-attr">payload</span>: {entities: <span class="hljs-built_in">string</span>[]}</span>) {}
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">LoadNewsError</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">Action</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-keyword">type</span> = <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadError</span>;
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"><span class="hljs-keyword">public</span> <span class="hljs-attr">error</span>: <span class="hljs-built_in">any</span></span>) {}
+}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">NewsActions</span> = <span class="hljs-title class_">LoadNews</span> | <span class="hljs-title class_">LoadNewsSuccess</span> | <span class="hljs-title class_">LoadNewsError</span>
+</div></code></pre>
+<h3 id="редуктор-reducer">Редуктор (reducer)</h3>
+<p>Мы используем редуктор, чтобы изменить состояние в соответствии с 3 различными действиями.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">newsReducer</span>(<span class="hljs-params"><span class="hljs-attr">state</span>: <span class="hljs-title class_">News</span> = createDefaultNews(), <span class="hljs-attr">action</span>: <span class="hljs-title class_">NewsActions</span></span>): <span class="hljs-title class_">News</span> {
+  <span class="hljs-keyword">switch</span> (action.<span class="hljs-property">type</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">Load</span>:
+      <span class="hljs-keyword">return</span> <span class="hljs-title function_">onLoadableLoad</span>(state);
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadSuccess</span>:
+      <span class="hljs-keyword">return</span> {
+        ...<span class="hljs-title function_">onLoadableSuccess</span>(state),
+        <span class="hljs-attr">entities</span>: action.<span class="hljs-property">payload</span>.<span class="hljs-property">entities</span>
+      };
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadError</span>:
+      <span class="hljs-keyword">return</span> <span class="hljs-title function_">onLoadableError</span>(state, action.<span class="hljs-property">error</span>);
+    <span class="hljs-attr">default</span>:
+      <span class="hljs-keyword">return</span> state;
+  }
+}
+</div></code></pre>
+<h3 id="побочные-эффекты-effects">Побочные эффекты (effects)</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+loadNews = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>.<span class="hljs-title function_">pipe</span>(
+  <span class="hljs-title function_">ofType</span>(<span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">Load</span>),
+  <span class="hljs-title function_">switchMap</span>(<span class="hljs-function"><span class="hljs-params">action</span> =&gt;</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">http</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;some url&#x27;</span>).<span class="hljs-title function_">pipe</span>(
+      <span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">response</span>: <span class="hljs-built_in">any</span></span>) =&gt;</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LoadNewsSuccess</span>({<span class="hljs-attr">entities</span>: response.<span class="hljs-property">todaysNews</span>})),
+      <span class="hljs-title function_">catchError</span>(<span class="hljs-function"><span class="hljs-params">error</span> =&gt;</span> <span class="hljs-title function_">of</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">LoadNewsError</span>(error)))
+    );
+  }),
+);
+</div></code></pre>
+<h3 id="ui-component">UI Component</h3>
+<pre class="hljs"><code><div><span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;app-news&#x27;</span>,
+  <span class="hljs-attr">template</span>: <span class="hljs-string">`
+  &lt;button (click)=&quot;load()&quot;&gt;Load News&lt;/button&gt;
+
+  &lt;!--loading spinner--&gt;
+  &lt;p *ngIf=&quot;(news$ | async).loading&quot;&gt;loading...&lt;/p&gt;
+
+  &lt;p *ngFor=&quot;let item of (news$ | async).entities&quot;&gt;{{item}}&lt;/p&gt;
+  `</span>
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">NewsComponent</span> {
+
+  <span class="hljs-attr">news$</span>: <span class="hljs-title class_">Observable</span>&lt;<span class="hljs-title class_">News</span>&gt;;
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"><span class="hljs-keyword">private</span> <span class="hljs-attr">store</span>: <span class="hljs-title class_">Store</span>&lt;{news: News}&gt;</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">news$</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">select</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">news</span>);
+  }
+
+  <span class="hljs-title function_">load</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">LoadNews</span>());
+  }
+}
+</div></code></pre>
+<p>Кода достаточно, чтобы заставить его работать. Тем не менее, это помогает только обеспечить согласованное именование за счет наследования <code>loadable</code>, и помогает убедиться в правильности изменения состояния с помощью вспомогательных функций. Это действительно не уменьшает шаблон. Представьте, что если у нас есть 20 вызовов API, нам все равно нужно обрабатывать каждое действие (load, loadSuccess, loadError) в каждом из 20 редукторов. И 20 из них имеют одинаковую логику смены состояний. (то есть <code>loading</code> <code>success</code> <code>error</code>)</p>
+<h2 id="абстрактная-логика-изменения-состояния-api-для-редуктора">Абстрактная логика изменения состояния API для редуктора</h2>
+<p>Давайте определим функцию более высокого порядка <code>withLoadable</code>, которая принимает в качестве параметров редуктор, три строки типа действия, и возвращает новый улучшенный редуктор.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">withLoadable</span>(<span class="hljs-params">baseReducer, {loadingActionType, successActionType, errorActionType}</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-function">(<span class="hljs-params">state, action</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (action.<span class="hljs-property">type</span> === loadingActionType) {
+      state = <span class="hljs-title function_">onLoadableLoad</span>(state);
+    }
+    <span class="hljs-keyword">if</span> (action.<span class="hljs-property">type</span> === successActionType) {
+      state = <span class="hljs-title function_">onLoadableSuccess</span>(state);
+    }
+    <span class="hljs-keyword">if</span> (action.<span class="hljs-property">type</span> === errorActionType) {
+      state = <span class="hljs-title function_">onLoadableError</span>(state, action.<span class="hljs-property">error</span>);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">baseReducer</span>(state, action);
+  };
+}
+</div></code></pre>
+<p>Таким образом, редуктор для новостей может быть таким:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// базовый редуктор должен обновлять только не loadable состояния</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">baseNewsReducer</span>(<span class="hljs-params"><span class="hljs-attr">state</span>: <span class="hljs-title class_">News</span> = createDefaultNews(), <span class="hljs-attr">action</span>: <span class="hljs-title class_">NewsActions</span></span>): <span class="hljs-title class_">News</span> {
+  <span class="hljs-keyword">switch</span> (action.<span class="hljs-property">type</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadSuccess</span>:
+      <span class="hljs-keyword">return</span> {
+        ...state,
+        <span class="hljs-attr">entities</span>: action.<span class="hljs-property">payload</span>.<span class="hljs-property">entities</span>
+      };
+    <span class="hljs-attr">default</span>:
+      <span class="hljs-keyword">return</span> state;
+  }
+}
+
+<span class="hljs-comment">// withLoadable расширяет baseReducer для обновления состояния loadable</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">newsReducer</span>(<span class="hljs-params"><span class="hljs-attr">state</span>: <span class="hljs-title class_">News</span>, <span class="hljs-attr">action</span>: <span class="hljs-title class_">NewsActions</span></span>): <span class="hljs-title class_">News</span> {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">withLoadable</span>(baseNewsReducer, {
+    <span class="hljs-attr">loadingActionType</span>: <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">Load</span>,
+    <span class="hljs-attr">successActionType</span>: <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadSuccess</span>,
+    <span class="hljs-attr">errorActionType</span>: <span class="hljs-title class_">NewsActionsTypes</span>.<span class="hljs-property">LoadError</span>,
+  })(state, action);
+}
+
+</div></code></pre>
+<p><code>baseNewsReducer</code> обрабатывает не <code>loadable</code> состояния (то есть <code>entities</code>)</p>
+<p><code>newsReducer</code> на самом деле будет применять <code>withLoadable</code> к <code>baseReducer</code>, чтобы придать <code>baseReducer</code> немного «магии», т.е. способность <strong>автоматически</strong> обрабатывать изменения состояния <code>loadable</code>.</p>
+<p>Таким образом, если у нас есть 20 вызовов API, и мы хотим сохранить все 20 * 3 = 60 состояний, мы можем просто применить <code>withLoadable</code> к 20 базовым редукторам. В 20 базовых редукторах нас не волнует, как должно обновляться состояние <code>loadable</code>. Таким образом, это экономит нам много времени на ручное обновление состояния API.</p>
+<h2 id="бонус-подключение-loadable-в-компонент-пользовательского-интерфейса">Бонус: подключение <code>loadable</code> в компонент пользовательского интерфейса</h2>
+<p>На самом деле <code>Loadable</code> обеспечивает действительно согласованный контракт, так что он может быть беспрепятственно связан с глобальным компонентом пользовательского интерфейса. Например, я могу создать общий <code>loadable-container</code> компонента для обработки пользовательского интерфейса загрузки, глобальный интерфейс ошибок. И единственный контракт с внешним миром - это просто  <code>Loadable</code> в <code>@Input</code></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Component</span>({
+  <span class="hljs-attr">selector</span>: <span class="hljs-string">&#x27;loading-container&#x27;</span>,
+  <span class="hljs-attr">template</span>: <span class="hljs-string">`
+    &lt;div *ngIf=&quot;loadable.loading&quot;&gt;This is loading spinner...&lt;/div&gt;
+    &lt;div *ngIf=&quot;loadable.error&quot;&gt;{{loadable?.error?.message || &#x27;Something went wrong&#x27;}}&lt;/div&gt;
+    &lt;ng-container *ngIf=&quot;loadable.success&quot;&gt;
+        &lt;ng-content&gt;&lt;/ng-content&gt;
+    &lt;/ng-container&gt;
+  `</span>
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">LoadingContainerComponent</span> {
+  <span class="hljs-meta">@Input</span>() <span class="hljs-attr">loadable</span>: <span class="hljs-title class_">Loadable</span>;
+}
+</div></code></pre>
+<p>Это позволит нам обрабатывать каждую крутилку/ошибку вызова API, просто используя этот компонент <code>loadable-container</code>, что также экономит множество кода в шаблонах.</p>
+<pre class="hljs"><code><div>&lt;loading-container [loadable]=<span class="hljs-string">&quot;news$ | async&quot;</span>&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> *<span class="hljs-attr">ngFor</span>=<span class="hljs-string">&quot;let item of (news$ | async).entities&quot;</span>&gt;</span>{{item}}<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></span>
+&lt;/loading-container&gt;
+</div></code></pre>
+<p>Пожалуйста, найдите окончательный код в <a href="https://stackblitz.com/github/zhaosiyang/loadable-example">StackBlitz</a> или в <a href="https://github.com/zhaosiyang/loadable-example">Github Repo</a>. Единственное отличие от кода статьи в том, что он более строго организован, чтобы показать лучшие практики кодирования в реальной жизни. Кроме того, он использует ложный вызов API для получения списка новостей.</p>
+<p>Если вы хотите использовать его в своем проекте, у меня есть пакет npm для вас. Смотрите  <a href="https://www.npmjs.com/package/loadable-state">тут</a>.</p>
+<blockquote>
+<p>Примечание переводчика: примеры кода дополнены комментариями, исправлены незначительные ошибки, текст незначительно сокращён для более литературно красивого перевода.</p>
+</blockquote>
+
+</body>
+</html>

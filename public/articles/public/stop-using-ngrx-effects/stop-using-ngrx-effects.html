@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>stop-using-ngrx-effects.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="http://127.0.0.1:8000"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="прекратите-использовать-ngrxeffects-для-этого">Прекратите использовать ngrx/effects для этого</h1>
+<p><img src="./photo.jpg" alt=""></p>
+<p><a href="https://medium.com/@m3po22/stop-using-ngrx-effects-for-that-a6ccfe186399">Оригинал статьи</a> <a href="https://medium.com/r/?url=https%3A%2F%2Fngrx.io%2Fdocs">Документация ngrx</a> <a href="https://medium.com/r/?url=https%3A%2F%2Fstackblitz.com%2Fedit%2Frxjs-aj4vwd">Справочник RxJS</a> <a href="https://medium.com/@stepanovv.ru/%D1%87%D0%B0%D1%81%D1%82%D1%8C-2-%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-ngrx-effects-%D0%B4%D0%BB%D1%8F-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-6dec8fa90577">статья на medium</a></p>
+<p>Иногда простейшая реализация функционала в конечном итоге создает больше сложности, чем экономит, только перекладывая сложность в другое место. Конечным результатом является глючная архитектура, которую никто не хочет трогать.</p>
+<p>Ngrx/store - это библиотека Angular, которая помогает упаковывать сложность отдельных функций. Это происходит в том числе из-за использования в ngrx/store концепций функционального программирования, которые изолируют манипуляции с данными внутри функции. В хранилище (ngrx/store) редукторы(reducer), селекторы(select) и операторы RxJS являются чистыми функциями.</p>
+<p>Чистые функции легче тестировать, отлаживать, анализировать, распараллеливать и комбинировать. Чистая функция при одинаковых входных данных всегда возвращает одни и те же результаты. Такой подход значительно сокращает ошибки и побочные эффекты.
+Побочных эффектов невозможно избежать, но они изолированы в ngrx/store, так что остальная часть приложения может состоять из чистых функций.</p>
+<h2 id="побочные-эффектыside-effects">Побочные эффекты(side effects)</h2>
+<p>Когда пользователь отправляет форму, нам нужно внести изменения на сервере. Изменение на сервере и ответ клиенту порождает побочные эффекты. Это может быть обработано внутри компонента следующим образом:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// вызываем действие сохранения данных в хранилище</span>
+<span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({
+ <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;SAVE_DATA&quot;</span>,
+ <span class="hljs-attr">payload</span>: data
+});
+<span class="hljs-comment">// отправляем данные в HTTP запросе на сервер</span>
+<span class="hljs-variable language_">this</span>.<span class="hljs-title function_">saveData</span>(data)
+  <span class="hljs-comment">// обрабатываем ответ сервера, отправляем действие подтверждения отправки в хранилище</span>
+  .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">res</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;DATA_SAVED&quot;</span>}))
+  .<span class="hljs-title function_">subscribe</span>()
+</div></code></pre>
+<p>Было бы здорово просто отправлять действие (dispatch action) внутри компонента, когда пользователь отправляет форму, и обрабатывать побочный эффект в другом месте.
+Библиотека эффектов(Ngrx/Effects) - это промежуточный слой(middleware) для обработки побочных эффектов в хранилище (ngrx/store). Она прослушивает отправленные действия в наблюдаемом (Observable) потоке, выполняет побочные эффекты, и возвращает в поток новые действия последовательным или асинхронным образом. Возвращенные действия также передаются в редуктор.
+Возможность обрабатывать побочные эффекты RxJS-дружественным способом делает код чище. После отправки из компонента первого действия с типом SAVE_DATA вы создаете класс эффектов для обработки остальных действий:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// добавляем $ для обозначения наблюдаемого потока RxJS</span>
+<span class="hljs-meta">@Effect</span>()
+saveData$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>
+  <span class="hljs-comment">// отфильтровываем действия сохранения данных</span>
+ .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;SAVE_DATA&#x27;</span>)
+  <span class="hljs-comment">// берём только свойство payload</span>
+ .<span class="hljs-title function_">pluck</span>(<span class="hljs-string">&#x27;payload&#x27;</span>)
+  <span class="hljs-comment">// для каждого входного значения payload делаем сохранение данных на сервер, возвращаем в поток ответ сервера</span>
+ .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function"><span class="hljs-params">data</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">saveData</span>(data))
+  <span class="hljs-comment">// возвращаем в поток объект с типом действия</span>
+ .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">res</span> =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;DATA_SAVED&quot;</span>, <span class="hljs-attr">payload</span>: res}))
+</div></code></pre>
+<p>Это упрощает работу компонента до отправки действий(dispatch actions) и подписки(subscribe) на наблюдаемые потоки(observables).</p>
+<h2 id="библиотекой-ngrxeffects-легко-злоупотребить">Библиотекой Ngrx/Effects легко злоупотребить</h2>
+<p>Ngrx/Effects - очень мощное решение, поэтому его легко использовать. Вот некоторые распространенные ошибочные способы использования библиотеки эффектов для хранилища состояний:</p>
+<h3 id="1-дублирующеепроизводное-состояние">1. Дублирующее/производное состояние</h3>
+<p>Допустим, вы работаете над каким-то проигрывателем, и у вас есть следующие свойства в дереве состояний:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">State</span> {
+ <span class="hljs-comment">// проигрыватель запущен</span>
+ <span class="hljs-attr">mediaPlaying</span>: <span class="hljs-built_in">boolean</span>;
+ <span class="hljs-comment">// проигрывается звук</span>
+ <span class="hljs-attr">audioPlaying</span>: <span class="hljs-built_in">boolean</span>;
+ <span class="hljs-comment">// проигрывается видео</span>
+ <span class="hljs-attr">videoPlaying</span>: <span class="hljs-built_in">boolean</span>;
+}
+</div></code></pre>
+<p>Поскольку аудио является типом мультимедиа, то вне зависимости от значения audioPlaying, значение mediaPlaying может иметь значение true. Как же
+убедиться, что mediaPlaying обновляется при обновлении audioPlaying?</p>
+<p>Неверный ответ: используйте эффект!</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// добавляем $ для обозначения наблюдаемого потока RxJS</span>
+<span class="hljs-meta">@Effect</span>()
+playMediaWithAudio$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>
+  <span class="hljs-comment">// отфильтровываем действия проигрывания звука</span>
+ .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&quot;PLAY_AUDIO&quot;</span>)
+  <span class="hljs-comment">// возвращаем в поток действие с типом запуска проигрывателя</span>
+ .<span class="hljs-title function_">map</span>(<span class="hljs-function">() =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;PLAY_MEDIA&quot;</span>, <span class="hljs-attr">payload</span>: payload}))
+</div></code></pre>
+<p>Правильный ответ: если состояние mediaPlaying порождается другим состоянием, то это не истинное, а производное состояние. Оно должно быть в селекторе(select), а не в хранилище.</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// создаём селектор для действия проигрывания звука</span>
+audioPlaying$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">select</span>(<span class="hljs-string">&#x27;audioPlaying&#x27;</span>);
+<span class="hljs-comment">// создаём селектор для действия проигрывания видео</span>
+videoPlaying$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">select</span>(<span class="hljs-string">&#x27;videoPlaying&#x27;</span>);
+<span class="hljs-comment">// создаём поток состояний проигрывателя(boolean) из двух потоков состояний селекторов</span>
+mediaPlaying$ = <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">combineLatest</span>(
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">audioPlaying$</span>,
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">videoPlaying$</span>,
+ <span class="hljs-function">(<span class="hljs-params">audioPlaying, videoPlaying</span>) =&gt;</span> audioPlaying || videoPlaying
+)
+</div></code></pre>
+<p>Теперь наше состояние может оставаться чистым и нормализованным, и мы не используем ngrx/Effects для чего-то, что не является побочным эффектом.</p>
+<h3 id="2-связанные-действия-и-редукторы">2. Связанные действия и редукторы</h3>
+<p>Допустим, у вас есть такие свойства в дереве состояний:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">State</span> {
+ <span class="hljs-comment">// дерево(объект) записей</span>
+ <span class="hljs-attr">items</span>: {[<span class="hljs-attr">index</span>: <span class="hljs-built_in">number</span>]: <span class="hljs-title class_">Item</span>};
+ <span class="hljs-comment">// массив любимых записей</span>
+ <span class="hljs-attr">favoriteItems</span>: <span class="hljs-built_in">number</span>[];
+}
+</div></code></pre>
+<p>Когда пользователь удаляет элемент, то после завершения запроса на удаление, отправляется действие DELETE_ITEM_SUCCESS, чтобы обновить состояние нашего приложения. В редукторе запись удаляется из дерева. Но эта же запись в массиве FavoritesItems, будет ссылаться на удалённую запись в дереве. Как мы можем убедиться при отправке действия DELETE_ITEM_SUCCESS, что соответствующая запись удалена из FavoritesItems?</p>
+<p>Неверный ответ: используйте эффект!</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+<span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>
+  <span class="hljs-comment">// Отфильтровываем действие удаления записи из дерева</span>
+ .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&quot;DELETE_ITEM_SUCCESS&quot;</span>)
+  <span class="hljs-comment">// возвращаем в поток действие удаления записи из массива</span>
+ .<span class="hljs-title function_">map</span>(<span class="hljs-function">() =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;REMOVE_FAVORITE_ITEM_ID&quot;</span>}))
+</div></code></pre>
+<p>Теперь у нас будет два последовательных действия, и два редуктора, последовательно возвращающие новые состояния.</p>
+<p>Правильный ответ: действие DELETE_ITEM_SUCCESS может обрабатываться и редуктором дерева записей, и редуктором массива записей FavoritesItems.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">favoriteItemsReducer</span>(<span class="hljs-params">state = initialState, <span class="hljs-attr">action</span>: <span class="hljs-title class_">Action</span></span>) {
+  <span class="hljs-comment">// выбираем реакцию по типу действия</span>
+  <span class="hljs-keyword">switch</span>(action.<span class="hljs-property">type</span>) {
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;REMOVE_FAVORITE_ITEM&#x27;</span>:
+      <span class="hljs-comment">// при удалении любимых записей нет дополнительных действий</span>
+      <span class="hljs-keyword">return</span> state;
+    <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;DELETE_ITEM_SUCCESS&#x27;</span>:
+      <span class="hljs-comment">// берём из потока состояние массива любимых записей</span>
+      <span class="hljs-keyword">const</span> itemId = action.<span class="hljs-property">payload</span>;
+      <span class="hljs-comment">// возвращаем состояние(объект) массива любимых записей без удалённой из дерева</span>
+      <span class="hljs-keyword">return</span> state.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">id</span> =&gt;</span> id !== itemId);
+    <span class="hljs-attr">default</span>: <span class="hljs-keyword">return</span> state;
+  }
+}
+</div></code></pre>
+<p>Назначение действий - отделить то, что произошло, от того, как должно измениться состояние. После отправки действия DELETE_ITEM_SUCCESS вызвать соответствующее изменение состояния должен редуктор.</p>
+<p>Удаление записи из массива FavoritesItems не является побочным эффектом удаления элемента. Весь процесс полностью синхронный, и может быть обработан редукторами самостоятельно. Библиотека эффектов не нужна.</p>
+<h3 id="3-выборка-данных-для-компонента">3. Выборка данных для компонента</h3>
+<p>Вашему компоненту нужны данные из хранилища, но данные должны быть сначала получены с сервера. Вопрос в том, как мы можем получить данные в хранилище, чтобы компонент мог их выбрать?</p>
+<p>Болезненный ответ: используйте эффект!</p>
+<p>В компоненте мы инициируем запрос, отправив действие:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// функция вызывается при создании компонента</span>
+<span class="hljs-title function_">ngOnInit</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// отправляем действие получения списка пользователей</span>
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;GET_USERS&quot;</span>});
+}
+</div></code></pre>
+<p>В классе эффектов мы слушаем действие GET_USERS:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+getUsers$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>
+  <span class="hljs-comment">// отфильтровываем действие получения списка пользователей</span>
+ .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;GET_USERS&#x27;</span>)
+  <span class="hljs-comment">// возвращает в поток текущее действие селектора необходимости обновить пользователей</span>
+ .<span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">needUsers$</span>)
+  <span class="hljs-comment">// возвращаем в поток действие, где есть необходимость обновить список пользователей</span>
+ .<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">[action, needUsers]</span>) =&gt;</span> needUsers)
+  <span class="hljs-comment">// открывает новый поток с запросом на сервер</span>
+ .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUsers</span>())
+  <span class="hljs-comment">// возвращаем в поток действие с данными пользователей</span>
+ .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">users</span> =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;RECEIVE_USERS&#x27;</span>, users}))
+</div></code></pre>
+<p>Теперь предположим, что пользователь решает, что загрузка страницы занимает слишком много времени, поэтому он уходит. Чтобы не загружать ненужные данные, мы хотим отменить этот запрос. Когда компонент будет уничтожен, мы отменим подписку на запрос, отправив действие:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// функция вызывается перед уничтожением компонента</span>
+<span class="hljs-title function_">ngOnDestroy</span>(<span class="hljs-params"></span>) {
+ <span class="hljs-comment">// отправляем действие отмены запроса на сервер</span>
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&quot;CANCEL_GET_USERS&quot;</span>})
+}
+</div></code></pre>
+<p>В классе эффектов мы слушаем оба действия:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>()
+getUsers$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">actions$</span>
+  <span class="hljs-comment">// отфильтровываем два типа действий</span>
+ .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;GET_USERS&#x27;</span>, <span class="hljs-string">&#x27;CANCEL_GET_USERS&#x27;</span>)
+  <span class="hljs-comment">// возвращаем в поток текущее действие селектора необходимости обновить пользователей</span>
+ .<span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">needUsers$</span>)
+  <span class="hljs-comment">// возвращаем в поток действие, когда есть необходимость обновить список пользователей</span>
+ .<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">[action, needUsers]</span>) =&gt;</span> needUsers)
+  <span class="hljs-comment">// возвращаем в поток действие без флага needUsers</span>
+ .<span class="hljs-title function_">map</span>(<span class="hljs-function">(<span class="hljs-params">[action, needUsers]</span>) =&gt;</span> action)
+  <span class="hljs-comment">// открывает новый поток с запросом на сервер</span>
+ .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function"><span class="hljs-params">action</span> =&gt;</span> action.<span class="hljs-property">type</span> === <span class="hljs-string">&#x27;CANCEL_GET_USERS&#x27;</span> ?
+    <span class="hljs-comment">// отправляем пустой поток для отмены запроса</span>
+    <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">of</span>() :
+    <span class="hljs-comment">// отправляем наблюдаемый поток с запросом на сервер</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUsers</span>()
+      .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">users</span> =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;RECEIVE_USERS&#x27;</span>, users}))
+ )
+</div></code></pre>
+<p>Теперь другой разработчик добавляет компонент, которому требуется тот же HTTP-запрос (опускаем предположения о других компонентах). Компонент отправляет те же действия в тех же местах. Если оба компонента станут активны одновременно, то первый компонент для инициализации отправит HTTP-запрос. Когда второй компонент инициализируется (ngOnInit), он не будет отправлять запрос, потому что needUsers будет false. Отлично!</p>
+<p>Когда первый компонент будет уничтожен, он отправит CANCEL_GET_USERS. Но второй компонент все еще нуждается в этих данных. Как мы можем предотвратить отмену запроса? Может быть, есть счетчик подписчиков (subscribe)? Я не буду беспокоиться об этом, но вы уловили суть. Мы начинаем надеяться, что есть лучший способ управления этими зависимостями данных.</p>
+<p>Теперь предположим, что в есть ещё один компонент, и он зависит от данных, которые невозможно получить до тех пор, пока пользовательские данные не появятся в хранилище. Это может быть соединение через веб-сокет для чата, дополнительная информация о некоторых пользователях или что-то еще. Мы не знаем, будет ли этот компонент инициализирован до или после того, как другие два компонента подпишутся на получение данных пользователей.</p>
+<p>Лучшее решение, которое я нашел для этого конкретного сценария, - это следующий пример в <a href="https://bertrandg.github.io/ngrx-effects-complex-stream-with-nested-actions/">отличной статье</a>. Там callApiY требует, чтобы callApiX уже был завершен. Тут убраны комментарии, чтобы код выглядел менее пугающим, но лучше прочитать оригинальный пост, чтобы познакомиться с деталями:</p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Effect</span>() actionX$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">updates$</span>
+    .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;ACTION_X&#x27;</span>)
+    .<span class="hljs-title function_">map</span>(toPayload)
+    .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function"><span class="hljs-params">payload</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">api</span>.<span class="hljs-title function_">callApiX</span>(payload)
+        .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">data</span> =&gt;</span> ({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_X_SUCCESS&#x27;</span>, <span class="hljs-attr">payload</span>: data}))
+        .<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">err</span> =&gt;</span> <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">of</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_X_FAIL&#x27;</span>, <span class="hljs-attr">payload</span>: err}))
+    );
+<span class="hljs-meta">@Effect</span>() actionY$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">updates$</span>
+    .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;ACTION_Y&#x27;</span>)
+    .<span class="hljs-title function_">map</span>(toPayload)
+    .<span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">select</span>(<span class="hljs-function"><span class="hljs-params">state</span> =&gt;</span> state.<span class="hljs-property">someBoolean</span>))
+    .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function">(<span class="hljs-params">[payload, someBoolean]</span>) =&gt;</span> {
+        <span class="hljs-keyword">const</span> <span class="hljs-title function_">callHttpY</span> = v =&gt; {
+            <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">api</span>.<span class="hljs-title function_">callApiY</span>(v)
+                .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">data</span> =&gt;</span> ({
+                    <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_Y_SUCCESS&#x27;</span>,
+                    <span class="hljs-attr">payload</span>: data
+                }))
+                .<span class="hljs-title function_">catch</span>(<span class="hljs-function"><span class="hljs-params">err</span> =&gt;</span> <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">of</span>({
+                    <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_Y_FAIL&#x27;</span>,
+                    <span class="hljs-attr">payload</span>: err
+                 }));
+        }
+
+        <span class="hljs-keyword">if</span>(someBoolean) {
+            <span class="hljs-keyword">return</span> <span class="hljs-title function_">callHttpY</span>(payload);
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">of</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_X&#x27;</span>, payload})
+            .<span class="hljs-title function_">merge</span>(
+                <span class="hljs-variable language_">this</span>.<span class="hljs-property">updates$</span>
+                    .<span class="hljs-title function_">ofType</span>(<span class="hljs-string">&#x27;ACTION_X_SUCCESS&#x27;</span>, <span class="hljs-string">&#x27;ACTION_X_FAIL&#x27;</span>)
+                    .<span class="hljs-title function_">first</span>()
+                    .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function"><span class="hljs-params">action</span> =&gt;</span> {
+                       <span class="hljs-keyword">if</span>(action.<span class="hljs-property">type</span> === <span class="hljs-string">&#x27;ACTION_X_FAIL&#x27;</span>) {
+                          <span class="hljs-keyword">return</span> <span class="hljs-title class_">Observable</span>.<span class="hljs-title function_">of</span>({
+                            <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;ACTION_Y_FAIL&#x27;</span>,
+                            <span class="hljs-attr">payload</span>: <span class="hljs-string">&#x27;Because ACTION_X failed.&#x27;</span>
+                          });
+                        }
+                        <span class="hljs-keyword">return</span> <span class="hljs-title function_">callHttpY</span>(payload);
+                    })
+            );
+    });
+</div></code></pre>
+<p>Теперь усложним задачу: сделаем так, что HTTP-запросы должны быть отменены, когда компоненты больше не активны.</p>
+<hr>
+<p>Почему же так много проблем с управлением зависимостями данных, когда RxJS должен сделать это действительно лёгким?
+Хотя данные, поступающие с сервера, технически являются побочным эффектом, я не верю, что библиотека эффектов - лучший способ управлять зависимостями.
+Компоненты - это интерфейсы ввода/вывода для пользователя. Они показывают данные и отправляют действия пользователей. Когда компонент загружается, он не отправляет действие пользователя. Он хочет показать данные. Это похоже на подписку, а не на побочный эффект действия.
+Очень часто можно увидеть приложения, использующие действия для запуска запроса на получение данных. Эти приложения реализуют пользовательский интерфейс для наблюдаемых потоков(observables) через побочные эффекты. И, как мы видели, этот интерфейс может стать очень неудобным и громоздким. Подписываться, отписываться, и связывать в цепочки сами наблюдаемые объекты гораздо проще.</p>
+<hr>
+<p>Менее болезненный ответ: компонент регистрирует свою заинтересованность в данных, подписываясь на наблюдаемые потоки.</p>
+<p>Мы создадим наблюдаемые HTTP-запросы, и увидим насколько проще управлять несколькими подписками и цепочкой запросов разных компонентов используя чистый RxJS, чем библиотеку эффектов.</p>
+<p>Создадим наблюдаемые потоки в сервисе:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> requireUsers$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">needUsers$</span>
+ .<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">needUsers</span> =&gt;</span> needUsers)
+ .<span class="hljs-title function_">do</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;GET_USERS&#x27;</span>}))
+ .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUsers</span>())
+ .<span class="hljs-title function_">do</span>(<span class="hljs-function"><span class="hljs-params">users</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;RECEIVE_USERS&#x27;</span>, users}))
+ .<span class="hljs-title function_">finally</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;CANCEL_GET_USERS&#x27;</span>}))
+ .<span class="hljs-title function_">share</span>();
+<span class="hljs-keyword">public</span> users$ = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">muteFirst</span>(
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">requireUsers$</span>.<span class="hljs-title function_">startWith</span>(<span class="hljs-literal">null</span>),
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">users$</span>
+)
+</div></code></pre>
+<p>Подписки на users$ будут передаваться как для requireUsers$, так и для userSelectors.users$, но будут получать значения только от userSelectors.users$ (пример реализации muteFirst)</p>
+<p>В компоненте:</p>
+<pre class="hljs"><code><div><span class="hljs-title function_">ngOnInit</span>(<span class="hljs-params"></span>) {
+ <span class="hljs-variable language_">this</span>.<span class="hljs-property">users$</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">userService</span>.<span class="hljs-property">users$</span>;
+}
+</div></code></pre>
+<p>Поскольку эта зависимость данных теперь просто наблюдаемый поток, мы можем подписаться и отписаться в шаблоне, используя асинхронные операторы в pipe(), и нам больше не нужно отправлять действия. Если приложение переходит на url/route другого компонента, подписанного на данные, HTTP-запрос отменяется, а веб-сокет закрывается.</p>
+<p>Цепочки зависимостей данных можно обрабатывать так:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> requireUsers$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">needUsers$</span>
+  .<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">needUsers</span> =&gt;</span> needUsers)
+  .<span class="hljs-title function_">do</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;GET_USERS&#x27;</span>}))
+  .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUsers</span>())
+  .<span class="hljs-title function_">do</span>(<span class="hljs-function"><span class="hljs-params">users</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;RECEIVE_USERS&#x27;</span>, users}))
+  .<span class="hljs-title function_">share</span>();
+<span class="hljs-keyword">public</span> users$ = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">muteFirst</span>(
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">requireUsers$</span>.<span class="hljs-title function_">startWith</span>(<span class="hljs-literal">null</span>),
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">users$</span>
+)
+<span class="hljs-keyword">public</span> requireUsersExtraData$ = <span class="hljs-variable language_">this</span>.<span class="hljs-property">users$</span>
+  .<span class="hljs-title function_">withLatestFrom</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">needUsersExtraData$</span>)
+  .<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">[users, needData]</span>) =&gt;</span> <span class="hljs-title class_">Boolean</span>(users.<span class="hljs-property">length</span>) &amp;&amp; needData)
+  .<span class="hljs-title function_">do</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({<span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;GET_USERS_EXTRA_DATA&#x27;</span>}))
+  .<span class="hljs-title function_">switchMap</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUsers</span>())
+  .<span class="hljs-title function_">do</span>(<span class="hljs-function"><span class="hljs-params">users</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">store</span>.<span class="hljs-title function_">dispatch</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;RECEIVE_USERS_EXTRA_DATA&#x27;</span>, users }))
+  .<span class="hljs-title function_">share</span>();
+<span class="hljs-keyword">public</span> usersExtraData$ = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">muteFirst</span>(
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">requireUsersExtraData$</span>.<span class="hljs-title function_">startWith</span>(<span class="hljs-literal">null</span>),
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">userSelectors</span>.<span class="hljs-property">usersExtraData$</span>
+)
+</div></code></pre>
+<p>Сравнение двух рассмотренных подходов:</p>
+<p><img src="./stop-using-ngrx-effects-1.png" alt="Цепочка зависимостей данных в библиотеке эффектов эффектах по сравнению с обычным RxJS">
+Цепочка зависимостей данных в библиотеке эффектов эффектах по сравнению с обычным RxJS</p>
+<p>Использование простых наблюдаемых потоков требует меньше строк кода, и автоматически отписывается от зависимостей данных по всей цепочке. (Здесь пропущены строки, приводящие решения в окончательно рабочий вид, чтобы сделать сравнение более понятным, но даже без них запросы по-прежнему отменяются соответствующим образом.)</p>
+<p>Заключение</p>
+<p>Ngrx/Effects - отличный инструмент! Однако необходимо ответить на следующие вопросы прежде чем принять решение о его использовании:</p>
+<ul>
+<li>Это действительно побочный эффект?</li>
+<li>Действительно ли ngrx/Effects - лучший способ справиться с этим?</li>
+</ul>
+<p>Пожалуйста, поделитесь с нами своим мнением, особенно о любых ошибках. Моя следующая статья опирается на эту. Если я не допустил ошибок, она окажется ещё интереснее.</p>
+<blockquote>
+<p>Примечание переводчика: примеры кода дополнены комментариями, исправлены незначительные ошибки, текст незначительно сокращён для более литературно красивого перевода.</p>
+</blockquote>
+
+</body>
+</html>

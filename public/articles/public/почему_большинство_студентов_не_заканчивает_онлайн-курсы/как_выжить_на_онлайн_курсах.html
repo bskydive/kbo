@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>как_выжить_на_онлайн_курсах.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="http://127.0.0.1:8000"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="как-выжить-на-онлайн-курсах">как выжить на онлайн курсах</h1>
+<ul>
+<li>
+<p>Часть 1 <a href="./%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83_%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%BE_%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2_%D0%BD%D0%B5_%D0%B7%D0%B0%D0%BA%D0%B0%D0%BD%D1%87%D0%B8%D0%B2%D0%B0%D0%B5%D1%82_%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BA%D1%83%D1%80%D1%81%D1%8B.md">почему большинство студентов не заканчивает онлайн-курсы</a></p>
+</li>
+<li>
+<p>Часть 3 <a href="./%D0%BA%D0%B0%D0%BA_%D0%B2%D1%8B%D0%B6%D0%B8%D1%82%D1%8C_%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D0%B5%D0%BB%D1%8E_%D0%BA%D1%83%D1%80%D1%81%D0%BE%D0%B2.md">как выжить создателю курсов</a></p>
+</li>
+<li>
+<p><img src="./как_выжить_на_онлайн_курсах.jpg" alt=""></p>
+<ul>
+<li>Кадр из мультфильма <a href="https://www.youtube.com/watch?v=urN_xv6jIS4">&quot;В стране невыученных уроков&quot;</a></li>
+</ul>
+</li>
+<li>
+<p>в предыдущей части мы посмотрели на картину в онлайн образовании целиком, теперь двигаемся в окопы студентов</p>
+</li>
+<li>
+<p>речь про наиболее сложный вариант онлайн обучения - многомесячные курсы, совмещаемые с работой/учёбой/семьёй</p>
+</li>
+</ul>
+<h2 id="покупка">покупка</h2>
+<ul>
+<li>это место, где сосредоточены 190% усилий организаторов курса.</li>
+<li>Именно тут вы, уставший и не выспавшийся будете обласканы и доведены до состояния &quot;а нафига я это купил?&quot; и &quot;блин, придётся проходить, иначе вернут только 40% оплаты&quot;.</li>
+<li>Впрочем, есть и хорошие новости. Курсы можно выбрать по их составу и продолжительности. По стоимости они примерно равны, однако по составу могут отличаться. Есть полные курсы на полгода-год, к ним могут быть прицеплены скидками поддерживающие/расширяющие.</li>
+<li>самое лучшее время поступления на курсы - весна. Потому что пик сложностей придётся на лето - время расслабона на работе, главный перерыв между сезонными авралами.</li>
+<li>стелим соломку:
+<ul>
+<li>узнаём про доступность материалов, когда и что открывается/закрывается, в какой момент</li>
+<li>узнаём сколько конкретно нам вернут денег в случае отказа от курса на 1/3 дистанции</li>
+</ul>
+</li>
+</ul>
+<h2 id="команда-молодости-нашей-команда-без-которой-мне-не-жить">команда молодости нашей, команда, без которой мне не жить</h2>
+<ul>
+<li>Критически относитесь к рекомендациям добрых курсоводов. Думайте своей головой, не надейтесь на то, что вам все бросятся помогать.</li>
+<li>работа в группе может помочь в очень редких случаях. Командообразование и групповая работа - одно из самых сложных направлений работы менеджеров. Этому учатся на кактусах и собаках не один год, прежде чем результат работы менеджера становится более-менее прогнозируемым, осознаваемым и узнаваемым. Шансы на то, что вас немедленно погрузят в классную, заряжающую энтузиазмом атмосферу крайне малы.</li>
+<li>По-умолчанию любой коллектив - это ждуны распоряжений. Причём таких, которые делают им приятно, а не наоборот. Первое исключение из этого правила - &quot;продающие&quot; курсы, где за счёт командообразования держится &quot;пирамида продаж&quot;. Там этого будет через край, в ущерб всему остальному.</li>
+<li>хороший минимум в командной работе - регулярные короткие созвоны раз в неделю для лёгкого общения, обмена своими достижениями и трудностями. Если у вас получилось заряжаться позитивом от таких встреч, то их можно расширять. Если же возникает напряг/уныние/раздражение - с ними лучше завязывать, вам и без того будет хватать напрягов.</li>
+</ul>
+<h2 id="планирование">планирование</h2>
+<ul>
+<li>первая задача - прикинуть свои силы хотя бы на 2 недели вперёд, далее - на пару месяцев.</li>
+<li>Закинуть в ваш календарь все активности, посмотреть на их продолжительность и сложность. Редкий артефакт, который может сильно сэкономить время на исследования - честный ответ организаторов курса на вопрос: &quot;с какого момента отваливается большинство студентов&quot;.</li>
+<li>Смотрим на промежутки между активностями/заданиями, их заявленную продолжительность и общее количество в месяц. Обращаем внимание на даты завершения модулей. Именно там, скорее всего, будет завал.</li>
+<li>используйте один календарь для видов активностей, которые пересекаются. Вам необходимо видеть всю картину дня/недели/месяца целиком.</li>
+<li>Если календари слишком плотно забиты активностями, их можно разделить. Например, работа+учёба/дом или дом+работа/учёба.</li>
+<li>В секретно-рабочем календаре делаем и экспортируем заглушки по 8 часов на работу, планируем встречи и перерыв на обед, двигаем заглушки на размер авралов, делаем заглушки невидимыми.</li>
+<li>В календаре дом+учёба импортируем заглушки из рабочего календаря, планируем транспорт до работы и обратно, учебные активности, сон, быт, работу с детьми и отдых.</li>
+<li>главный плюс онлайн календарей - активности можно легко двигать вправо)</li>
+</ul>
+<h2 id="мотивация">мотивация</h2>
+<ul>
+<li>чтобы ваше планирование перешло в результат необходима психологическая подготовка.</li>
+<li>большой объём опыта по этому вопросу собирает <a href="https://www.youtube.com/watch?v=0qHffEravwY">товарищ Дорофеев</a></li>
+<li>большая новая активность будет проверять на прочность настроение/желания, толкать в пропасть прокрастинации.</li>
+<li>Хороший путь - создание и поддержка привычек. Это могут быть навыки
+<ul>
+<li>договариваться с окружающими, чтобы вас не трогали в определённое время</li>
+<li>система эмоциональных поощрений</li>
+<li>регулярный режим отдых-работа-учёба</li>
+<li>отдельное место для каждого вида активности, особенно для отдыха и прокрастинации</li>
+<li>полезные занятия, замещающие прокрастинацию</li>
+</ul>
+</li>
+<li>главная база - это регулярный качественный продолжительный сон в тихом и уютном месте</li>
+<li>первое дополнение к базе - бёрпи по утрам и гимнастика для позвоночника вечером перед сном</li>
+</ul>
+<h2 id="работа-с-материалом">работа с материалом</h2>
+<ul>
+<li>если материал не понятен, можно обратиться к преподавателю, коллегам-студентам, поискать в интернет или спросить у в чатботах нейросетей. Как спрашивать - это отдельный навык, смотрите где лучше получается, и привыкайте регулярно ходить в эту сторону.</li>
+<li>Быстрее всего помогают статьи в интернет. Преподаватели могут достаточно быстро подтвердить, что выделенный кусок текста не содержит ошибок и подходит к вашему онлайн-курсу. Да, бывает много верных ответов на один и тот же вопрос, зачастую противоречащих друг другу.</li>
+<li>Главная задача - построить &quot;критический путь&quot; достижения понимания: как делать обязательные(для прохождения курса) задания. Как только он построен и пройден, можно посмотреть на планирование/даты и двинуться глубже/шире в тему.</li>
+</ul>
+<h2 id="осознание">осознание</h2>
+<ul>
+<li>хороший путь к осознанию материала - написать конспект или применить знания на практике. Однако, конспектирование может затянуть в пучину авралов, а практика завести в ступор сложности. Это - минное поле, двигайтесь постепенно, маленькими шажками.</li>
+<li>Идеальный конспект учитывает лично ваш опыт и знания, помогает быстро найти ответы на вопросы при подготовке к собесу или выполнению ДЗ, но стоит удвоения затрачиваемых времени и сил.</li>
+<li>Идеальные практические задания должны быть разбиты на короткие этапы, <a href="https://vc.ru/life/263628-pomodoro-vse-sekrety-odnoy-iz-samyh-prostyh-tehnik-povysheniya-produktivnosti">минут по 20-30</a>, с пояснениями и отсылками в справочные материалы, содержать не только примеры выполнения, но и схемы/карты/последовательности шагов.</li>
+</ul>
+<h2 id="практика">практика</h2>
+<ul>
+<li>итак, вы добрались до вашей итоговой домашней работы, до условного &quot;диплома&quot;. Это длинная активность, которая делается для вашего портфолио, т.е. для будущего собеса с работодателем.</li>
+<li>Тема диплома может помочь повысить размер зарплаты во время переговоров с работодателем. Например, если меняете профессию, и вам необходимо опереться на смежный опыт работы, связать его с новой областью. Даже если не получится сделать что-то крутое, у вас будет готовый шаблон и некоторые навыки в конкретной области будущей работы.</li>
+<li>пирамида затрат времени на выполнение практики
+<ul>
+<li>понять где искать исходные данные для работы, поиск бесплатных общедоступных, качественных данных, шаблонов</li>
+<li>понять что делать в первую очередь, приступить к работе и заполнению шаблона</li>
+<li>петля:
+<ul>
+<li>поиск данных-расчёт-корректировка шаблона</li>
+<li>озарение-уныние-выгорание</li>
+</ul>
+</li>
+<li>стыковка разных частей работы, выкидывание лишнего</li>
+<li>оформление для удобства чтения и проверки преподавателем(навешивание комментариев онлайн)
+<ul>
+<li><a href="https://vc.ru/marketing/384014-est-li-zamena-miro-obzor-interaktivnyh-dosok-rossiyskoy-razrabotki">miro</a></li>
+<li><a href="https://ichip.ru/podborki/programmy-prilozheniya/vmesto-google-docs-5-servisov-dlya-sovmestnoj-raboty-s-dokumentami-830882">*docs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>
