@@ -2,7 +2,7 @@
 
 14 апреля 2021 г. в 21:31
 
-[Оригинал статьи]() [репозиторий GitHub]()
+[Оригинал статьи](https://medium.com/frontend-fun/angular-ngrx-a-clean-and-clear-introduction-4ed61c89c1fc) [репозиторий GitHub](https://github.com/SantiagoGdaR/angular-ngrx) [Статья на Medium](https://medium.com/ngx/angular-ngrx-%D1%8F%D1%81%D0%BD%D0%BE%D0%B5-%D0%B8-%D1%87%D1%91%D1%82%D0%BA%D0%BE%D0%B5-%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-bdf1c97f44b2) [документация ngrx](https://ngrx.io/docs) [Справочник RxJS](https://stackblitz.com/edit/rxjs-aj4vwd)
 
 Цель этой статьи - дать ясное и понятное введение в ngrx. Чтобы достичь этого, я объясню, что вам нужно знать об ngrx, а затем проиллюстрирую это с помощью нескольких простых и понятных примеров кода.
 В конце я собираюсь предоставить ссылку на репозиторий GitHub, чтобы вы могли поиграться с кодом.

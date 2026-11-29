@@ -1,6 +1,6 @@
 # Прекратите использовать ngrx/effects для этого
 
-![](./)
+![](./photo.jpg)
 
 [Оригинал статьи](https://medium.com/@m3po22/stop-using-ngrx-effects-for-that-a6ccfe186399) [Документация ngrx](https://medium.com/r/?url=https%3A%2F%2Fngrx.io%2Fdocs) [Справочник RxJS](https://medium.com/r/?url=https%3A%2F%2Fstackblitz.com%2Fedit%2Frxjs-aj4vwd) [статья на medium](https://medium.com/@stepanovv.ru/%D1%87%D0%B0%D1%81%D1%82%D1%8C-2-%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-ngrx-effects-%D0%B4%D0%BB%D1%8F-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-6dec8fa90577)
 
