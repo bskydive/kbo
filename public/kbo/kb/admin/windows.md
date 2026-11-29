@@ -47,6 +47,11 @@ https://support.office.com/en-us/article/Turn-off-or-uninstall-OneDrive-f32a17ce
 	* ![](./windows/win_compat_telemetry.png)
 	* C:\Windows\System32\CompatTelRunner.exe
 
+## оптимизация
+
+* [liberNT](https://libernt.com/)
+* [altasos](https://github.com/atlas-os/atlas)
+
 ## windows 11
 
 ### win11bugs
