@@ -4,11 +4,7 @@
 
 Статьи, в основном, для разработчиков, потому можно читать и в IDE.
 
-## Gitlab
-
-Два формата просмотра - в облачном gitlab или более красивом html. Html сгенерирован из markdown.
-
-### markdown
+## Gitlab markdown
 
 Проверил, пересобрал в 2026.
 
@@ -34,32 +30,6 @@
 	* [Плохие способы использования ngrx/effects.](./public/stop-using-ngrx-effects/stop-using-ngrx-effects.md). 2019 Jan 27.
 	* [Хорошие способы использования ngrx/effects.](./public/start-using-ngrxeffects-for-this/start-using-ngrxeffects-for-this.md). 2019 Jan 27.
 * [Правильный CSS: OOCSS, SMACSS, BEM и SASS.](./public/Правильный%20CSS/Правильный%20CSS.md). Сохранил чужую статью для потомков. Первая и самая успешная статья на medium. 2017 Apr 18.
-
-### HTML
-
-* О бедном студенте замолвите слово
-	* Часть 1 [почему большинство студентов не заканчивает онлайн-курсы](https://stepanovv.ru/articles/public/почему_большинство_студентов_не_заканчивает_онлайн-курсы/почему_большинство_студентов_не_заканчивает_онлайн-курсы.md) 13 декабря 2023 г. 23:50
-	* Часть 2 [как выжить на онлайн курсах](https://stepanovv.ru/articles/public/почему_большинство_студентов_не_заканчивает_онлайн-курсы/как_выжить_на_онлайн_курсах.md)
-	* Часть 3 [как выжить создателю курсов](https://stepanovv.ru/articles/public/почему_большинство_студентов_не_заканчивает_онлайн-курсы/как_выжить_создателю_курсов.md)
-* [О качестве кода замолвите слово](https://stepanovv.ru/articles/public/качество%20кода/качество_кода.md) Методика оценки качества кода в больших Frontend проектах. 16 августа 2022 г. 16:57
-* Про удаленку
-	* [Советы про удалёнку в карантине](https://stepanovv.ru/articles/public/Советы%20про%20удалёнку/советы%20про%20удалёнку.md) О моём опыте организации жизни и работы на удалёнке в мирное и карантинное время. 2020 Apr 28
-	* [Шаг в виртуальность](https://stepanovv.ru/articles/public/шаг%20в%20виртуальность/шаг%20в%20виртуальность.md) об организации сообществ на удалёнке. 2020 May 7
-	* [Решение проблем сотрудников больших офисов.](https://stepanovv.ru/articles/public/Решение%20проблем%20сотрудников%20больших%20%20офисов/Решение%20проблем%20сотрудников%20больших%20офисов.md) Про удаленку, заболеваемость и очереди в туалет. 2017 May 22.
-* [Застольная песня ко дню программиста.](https://stepanovv.ru/articles/public/застольная%20песня%20ко%20дню%20програмиста/застольная%20песня%20ко%20дню%20программиста.md) На музыку песни “Надежда” 14 сентября 2019 08:07
-* Трудно быть стартапом.
-	* Часть 3. [От дизайна до кода без совещаний. Страшная сила красоты](https://stepanovv.ru/articles/public/страшная%20сила%20красоты/страшная%20сила%20красоты.md). 2019 Sep 27
-	* Часть 2. [100 операторов rxjs](https://stepanovv.ru/articles/public/100%20операторов%20rxjs/100%20операторов%20rxjs.md) 2019 Aug 14
-	* Часть 1. [Гвозди](https://stepanovv.ru/articles/public/гвозди/гвозди.md). 2019 Jul 5
-* [JS code quality starter pack](https://stepanovv.ru/articles/public/JS%20code%20quality%20starter%20pack/js%20code%20quality%20starter%20pack.md)
-* NGRX - переводы статей
-	* [Управление состоянием Angular — не бойтесь заготовок. Бойтесь сильного связывания!](https://stepanovv.ru/articles/public/angular-state-managment-dont-fear-the-boilerplate/angular-state-managment-dont-fear-the-boilerplate.md) Перевод. 2019 Feb 6.
-	* [Обрабатываем вызовы api изящным образом.](https://stepanovv.ru/articles/public/handle-api-call-state-nicely/handle-api-call-state-nicely.md). 2019 Feb 2.
-	* [Angular/NGRX — ясное и чёткое введение.](https://stepanovv.ru/articles/public/angular-ngrx-a-clean-and-clear-introduction/angular-ngrx-a-clean-and-clear-introduction.md). 2019 Jan 28.
-	* [Плохие способы использования ngrx/effects.](https://stepanovv.ru/articles/public/stop-using-ngrx-effects/stop-using-ngrx-effects.md). 2019 Jan 27.
-	* [Хорошие способы использования ngrx/effects.](https://stepanovv.ru/articles/public/start-using-ngrxeffects-for-this/start-using-ngrxeffects-for-this.md). 2019 Jan 27.
-* [Правильный CSS: OOCSS, SMACSS, BEM и SASS.](https://stepanovv.ru/articles/public/Правильный%20CSS/Правильный%20CSS.md). Сохранил чужую статью для потомков. Первая и самая успешная статья на medium. 2017 Apr 18.
-
 
 ### [Medium](https://medium.com/@stepanovv.ru)
 
