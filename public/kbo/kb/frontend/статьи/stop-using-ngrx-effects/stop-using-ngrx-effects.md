@@ -1,9 +1,8 @@
-https://medium.com/@stepanovv.ru/%D1%87%D0%B0%D1%81%D1%82%D1%8C-2-%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-ngrx-effects-%D0%B4%D0%BB%D1%8F-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-6dec8fa90577
-
-
 # Прекратите использовать ngrx/effects для этого
 
-[Оригинал статьи](https://medium.com/@m3po22/stop-using-ngrx-effects-for-that-a6ccfe186399) [Документация ngrx](https://medium.com/r/?url=https%3A%2F%2Fngrx.io%2Fdocs) [Справочник RxJS](https://medium.com/r/?url=https%3A%2F%2Fstackblitz.com%2Fedit%2Frxjs-aj4vwd)
+![](./)
+
+[Оригинал статьи](https://medium.com/@m3po22/stop-using-ngrx-effects-for-that-a6ccfe186399) [Документация ngrx](https://medium.com/r/?url=https%3A%2F%2Fngrx.io%2Fdocs) [Справочник RxJS](https://medium.com/r/?url=https%3A%2F%2Fstackblitz.com%2Fedit%2Frxjs-aj4vwd) [статья на medium](https://medium.com/@stepanovv.ru/%D1%87%D0%B0%D1%81%D1%82%D1%8C-2-%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D1%8C-ngrx-effects-%D0%B4%D0%BB%D1%8F-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-6dec8fa90577)
 
 Иногда простейшая реализация функционала в конечном итоге создает больше сложности, чем экономит, только перекладывая сложность в другое место. Конечным результатом является глючная архитектура, которую никто не хочет трогать.
 
@@ -16,7 +15,7 @@ Ngrx/store - это библиотека Angular, которая помог�
 
 Когда пользователь отправляет форму, нам нужно внести изменения на сервере. Изменение на сервере и ответ клиенту порождает побочные эффекты. Это может быть обработано внутри компонента следующим образом:
 
-```
+```ts
 // вызываем действие сохранения данных в хранилище
 this.store.dispatch({
  type: "SAVE_DATA",
@@ -33,13 +32,13 @@ this.saveData(data)
 Библиотека эффектов(Ngrx/Effects) - это промежуточный слой(middleware) для обработки побочных эффектов в хранилище (ngrx/store). Она прослушивает отправленные действия в наблюдаемом (Observable) потоке, выполняет побочные эффекты, и возвращает в поток новые действия последовательным или асинхронным образом. Возвращенные действия также передаются в редуктор.
 Возможность обрабатывать побочные эффекты RxJS-дружественным способом делает код чище. После отправки из компонента первого действия с типом SAVE_DATA вы создаете класс эффектов для обработки остальных действий:
 
-```
+```ts
 // добавляем $ для обозначения наблюдаемого потока RxJS
-@Effect() 
+@Effect()
 saveData$ = this.actions$
   // отфильтровываем действия сохранения данных
  .ofType('SAVE_DATA')
-  // берём только свойство payload 
+  // берём только свойство payload
  .pluck('payload')
   // для каждого входного значения payload делаем сохранение данных на сервер, возвращаем в поток ответ сервера
  .switchMap(data => this.saveData(data))
@@ -57,7 +56,7 @@ Ngrx/Effects - очень мощное решение, поэтому его
 
 Допустим, вы работаете над каким-то проигрывателем, и у вас есть следующие свойства в дереве состояний:
 
-```
+```ts
 export interface State {
  // проигрыватель запущен
  mediaPlaying: boolean;
@@ -73,9 +72,9 @@ export interface State {
 
 Неверный ответ: используйте эффект!
 
-```
+```ts
 // добавляем $ для обозначения наблюдаемого потока RxJS
-@Effect() 
+@Effect()
 playMediaWithAudio$ = this.actions$
   // отфильтровываем действия проигрывания звука
  .ofType("PLAY_AUDIO")
@@ -85,7 +84,7 @@ playMediaWithAudio$ = this.actions$
 
 Правильный ответ: если состояние mediaPlaying порождается другим состоянием, то это не истинное, а производное состояние. Оно должно быть в селекторе(select), а не в хранилище.
 
-```
+```ts
 // создаём селектор для действия проигрывания звука
 audioPlaying$ = this.store.select('audioPlaying');
 // создаём селектор для действия проигрывания видео
@@ -104,7 +103,7 @@ mediaPlaying$ = Observable.combineLatest(
 
 Допустим, у вас есть такие свойства в дереве состояний:
 
-```
+```ts
 export interface State {
  // дерево(объект) записей
  items: {[index: number]: Item};
@@ -117,8 +116,8 @@ export interface State {
 
 Неверный ответ: используйте эффект!
 
-```
-@Effect() 
+```ts
+@Effect()
 this.actions$
   // Отфильтровываем действие удаления записи из дерева
  .ofType("DELETE_ITEM_SUCCESS")
@@ -130,19 +129,19 @@ this.actions$
 
 Правильный ответ: действие DELETE_ITEM_SUCCESS может обрабатываться и редуктором дерева записей, и редуктором массива записей FavoritesItems.
 
-```
+```ts
 export function favoriteItemsReducer(state = initialState, action: Action) {
   // выбираем реакцию по типу действия
   switch(action.type) {
-    case 'REMOVE_FAVORITE_ITEM': 
+    case 'REMOVE_FAVORITE_ITEM':
       // при удалении любимых записей нет дополнительных действий
       return state;
-    case 'DELETE_ITEM_SUCCESS': 
+    case 'DELETE_ITEM_SUCCESS':
       // берём из потока состояние массива любимых записей
-      const itemId = action.payload; 
+      const itemId = action.payload;
       // возвращаем состояние(объект) массива любимых записей без удалённой из дерева
-      return state.filter(id => id !== itemId); 
-    default: return state; 
+      return state.filter(id => id !== itemId);
+    default: return state;
   }
 }
 ```
@@ -159,7 +158,7 @@ export function favoriteItemsReducer(state = initialState, action: Action) {
 
 В компоненте мы инициируем запрос, отправив действие:
 
-```
+```ts
 // функция вызывается при создании компонента
 ngOnInit() {
   // отправляем действие получения списка пользователей
@@ -169,7 +168,7 @@ ngOnInit() {
 
 В классе эффектов мы слушаем действие GET_USERS:
 
-```
+```ts
 @Effect()
 getUsers$ = this.actions$
   // отфильтровываем действие получения списка пользователей
@@ -186,7 +185,7 @@ getUsers$ = this.actions$
 
 Теперь предположим, что пользователь решает, что загрузка страницы занимает слишком много времени, поэтому он уходит. Чтобы не загружать ненужные данные, мы хотим отменить этот запрос. Когда компонент будет уничтожен, мы отменим подписку на запрос, отправив действие:
 
-```
+```ts
 // функция вызывается перед уничтожением компонента
 ngOnDestroy() {
  // отправляем действие отмены запроса на сервер
@@ -196,7 +195,7 @@ ngOnDestroy() {
 
 В классе эффектов мы слушаем оба действия:
 
-```
+```ts
 @Effect()
 getUsers$ = this.actions$
   // отфильтровываем два типа действий
@@ -208,7 +207,7 @@ getUsers$ = this.actions$
   // возвращаем в поток действие без флага needUsers
  .map(([action, needUsers]) => action)
   // открывает новый поток с запросом на сервер
- .switchMap(action => action.type === 'CANCEL_GET_USERS' ? 
+ .switchMap(action => action.type === 'CANCEL_GET_USERS' ?
     // отправляем пустой поток для отмены запроса
     Observable.of() :
     // отправляем наблюдаемый поток с запросом на сервер
@@ -225,7 +224,7 @@ getUsers$ = this.actions$
 
 Лучшее решение, которое я нашел для этого конкретного сценария, - это следующий пример в [отличной статье](https://bertrandg.github.io/ngrx-effects-complex-stream-with-nested-actions/). Там callApiY требует, чтобы callApiX уже был завершен. Тут убраны комментарии, чтобы код выглядел менее пугающим, но лучше прочитать оригинальный пост, чтобы познакомиться с деталями:
 
-```
+```ts
 @Effect() actionX$ = this.updates$
     .ofType('ACTION_X')
     .map(toPayload)
@@ -241,15 +240,15 @@ getUsers$ = this.actions$
         const callHttpY = v => {
             return this.api.callApiY(v)
                 .map(data => ({
-                    type: 'ACTION_Y_SUCCESS', 
+                    type: 'ACTION_Y_SUCCESS',
                     payload: data
                 }))
                 .catch(err => Observable.of({
-                    type: 'ACTION_Y_FAIL', 
+                    type: 'ACTION_Y_FAIL',
                     payload: err
                  }));
         }
-        
+
         if(someBoolean) {
             return callHttpY(payload);
         }
@@ -261,7 +260,7 @@ getUsers$ = this.actions$
                     .switchMap(action => {
                        if(action.type === 'ACTION_X_FAIL') {
                           return Observable.of({
-                            type: 'ACTION_Y_FAIL', 
+                            type: 'ACTION_Y_FAIL',
                             payload: 'Because ACTION_X failed.'
                           });
                         }
@@ -290,7 +289,7 @@ getUsers$ = this.actions$
 
 Создадим наблюдаемые потоки в сервисе:
 
-```
+```ts
 public requireUsers$ = this.userSelectors.needUsers$
  .filter(needUsers => needUsers)
  .do(() => this.store.dispatch({type: 'GET_USERS'}))
@@ -299,7 +298,7 @@ public requireUsers$ = this.userSelectors.needUsers$
  .finally(() => this.store.dispatch({type: 'CANCEL_GET_USERS'}))
  .share();
 public users$ = this.muteFirst(
- this.requireUsers$.startWith(null), 
+ this.requireUsers$.startWith(null),
  this.userSelectors.users$
 )
 ```
@@ -308,7 +307,7 @@ public users$ = this.muteFirst(
 
 В компоненте:
 
-```
+```ts
 ngOnInit() {
  this.users$ = this.userService.users$;
 }
@@ -318,13 +317,13 @@ ngOnInit() {
 
 Цепочки зависимостей данных можно обрабатывать так:
 
-```
+```ts
 public requireUsers$ = this.userSelectors.needUsers$
   .filter(needUsers => needUsers)
   .do(() => this.store.dispatch({type: 'GET_USERS'}))
   .switchMap(() => this.getUsers())
   .do(users => this.store.dispatch({type: 'RECEIVE_USERS', users}))
-  .share(); 
+  .share();
 public users$ = this.muteFirst(
   this.requireUsers$.startWith(null),
   this.userSelectors.users$
