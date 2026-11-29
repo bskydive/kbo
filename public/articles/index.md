@@ -4,8 +4,6 @@
 
 Статьи, в основном, для разработчиков, потому можно читать и в IDE.
 
-[yaspeller](https://github.com/hcodes/yaspeller) канул в [Лету](https://github.com/hcodes/yaspeller/issues/204), поэтому переключился на [cspell](https://www.npmjs.com/package/cspell)
-
 ## Gitlab
 
 Два формата просмотра - в облачном gitlab или более красивом html. Html сгенерирован из markdown.
@@ -72,10 +70,10 @@
  * [конвертировать](https://marketplace.visualstudio.com/items?itemName=yzane.markdown-pdf) `md` в `html`
  * проверить орфографию
 
-	```bash
-		npm i
-		npm run articles-spell
-	```
- * проверено [cspell](https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/ru_RU#readme)
+```bash
+	npm i
+	npm run articles-spell
+```
+ * проверено [cspell](https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/ru_RU#readme). [yaspeller](https://github.com/hcodes/yaspeller) канул в [Лету](https://github.com/hcodes/yaspeller/issues/204), поэтому переключился на [cspell](https://www.npmjs.com/package/cspell)
 
 
